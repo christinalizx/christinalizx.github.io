@@ -2,7 +2,9 @@
 title: "About Me"
 description: "Some information and fun facts to get us started."
 pubDate: "Dec 2, 2024"
-heroImage: "/aboutMe.webp"
+heroImage: "/about-me-notebook-13367a07.webp"
+heroImageAlt: "A film camera sits on a law book beside a notebook tracing a route from Durham in the UK through Los Angeles and Boston in the US to Waterloo in Canada. HCI and health sketches, a hiking filmstrip, a hockey ticket and a badminton shuttlecock surround the pages."
+heroImageHeight: 500
 tags: ["aboutMe"]
 ---
 
