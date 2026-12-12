@@ -6,9 +6,9 @@
   "packageManager": "pnpm@9.9.0",
   "private": true,
   "scripts": {
-    "dev": "node initiate && astro dev",
-    "start": "node initiate && astro dev",
-    "build": "node initiate && astro build",
+    "dev": "node initiate && node initiate && astro dev",
+    "start": "node initiate && node initiate && astro dev",
+    "build": "node initiate && node initiate && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
