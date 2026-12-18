@@ -20,6 +20,46 @@ const {
 <!doctype html>
 <html lang="en" data-theme="lofi">
   <head>
+    <script is:inline>
+      (() => {
+        const key = "christina-appearance";
+        const system = window.matchMedia("(prefers-color-scheme: dark)");
+        let preference = "auto";
+
+        function apply(root = document) {
+          const mode = preference === "auto" ? (system.matches ? "dark" : "day") : preference;
+          root.documentElement.dataset.mode = mode;
+          root.querySelectorAll(".appearance button").forEach(button => {
+            button.setAttribute("aria-pressed", String(button.dataset.mode === preference));
+          });
+        }
+
+        function restore() {
+          try {
+            const saved = localStorage.getItem(key);
+            preference = saved === "day" || saved === "dark" ? saved : "auto";
+          } catch { /* Keep the in-memory choice if storage is unavailable. */ }
+          apply();
+        }
+
+        restore();
+        document.addEventListener("DOMContentLoaded", () => apply());
+        document.addEventListener("astro:before-swap", event => apply(event.newDocument));
+        document.addEventListener("astro:page-load", () => apply());
+        system.addEventListener("change", () => apply());
+        window.addEventListener("storage", restore);
+        document.addEventListener("click", event => {
+          const button = event.target.closest(".appearance button");
+          if (!button) return;
+          preference = button.dataset.mode;
+          try {
+            if (preference === "auto") localStorage.removeItem(key);
+            else localStorage.setItem(key, preference);
+          } catch { /* The switch still works without persistent storage. */ }
+          apply();
+        });
+      })();
+    </script>
     <BaseHead title={title} description={description} image={image} , ogType={ogType} />
     {TRANSITION_API && <ViewTransitions />}
   </head>
