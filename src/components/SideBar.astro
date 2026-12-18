@@ -11,8 +11,8 @@ const { sideBarActiveItemID } = Astro.props;
     <div class="w-fit mx-auto mt-5 mb-6">
       <a href="/">
         <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
-          <div class="w-[8.5rem]">
-            <Image class="mask mask-circle" format="webp" width={300} height={300} src="/profile.webp" alt="Profile image" />
+          <div class="profile-photo">
+            <Image class="mask mask-circle" format="webp" width={672} height={896} src="/profile-3dc72444.webp" alt="Zixi (Christina) Li" loading="eager" />
           </div>
         </div>
       </a>
@@ -21,3 +21,13 @@ const { sideBarActiveItemID } = Astro.props;
     <SideBarFooter />
   </aside>
 </div>
+
+<style>
+  .profile-photo {
+    width: clamp(10rem, 24vh, 12rem);
+  }
+
+  .profile-photo img {
+    object-position: center 22%;
+  }
+</style>
