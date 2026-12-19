@@ -1,0 +1,42 @@
+---
+import Device from "./Device.astro";
+---
+
+<div class="duo" aria-hidden="true">
+  <div class="inside">
+    <Device screen="community" shape="open" alt="" eager />
+  </div>
+  <div class="outside">
+    <Device screen="launch" shape="closed" alt="" eager />
+  </div>
+</div>
+
+<style>
+  .duo {
+    position: relative;
+    aspect-ratio: 100 / 61;
+    perspective: 1100px;
+  }
+  .inside, .outside {
+    position: absolute;
+    filter: drop-shadow(0 12px 10px rgb(3 24 17 / 16%));
+  }
+  .inside {
+    width: 67%;
+    top: 8%;
+    left: 27%;
+    transform: rotateZ(7deg) rotateY(-9deg);
+  }
+  .outside {
+    width: 33%;
+    top: 14%;
+    left: 6%;
+    transform: rotateZ(-10deg) rotateY(10deg);
+  }
+  @media print {
+    .inside, .outside { filter: none; }
+    .duo { height: 84mm; perspective: none; }
+    .inside { transform: rotate(7deg); }
+    .outside { transform: rotate(-10deg); }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+const channels = ["News", "Sponsor", "Gallery", "Documentaries", "Library", "Exclusive channel", "Widgets", "Sponsor"];
+---
+
+<nomad-wheel data-channels={JSON.stringify(channels)}>
+  <button class="spin" type="button" aria-label="Turn the Windmill to the next channel">
+    <img src="/nomad/windmill.webp" width="975" height="975" alt="" loading="lazy" draggable="false" />
+  </button>
+  <div class="controls">
+    <button type="button" data-step="-1" aria-label="Previous channel">←</button>
+    <output aria-live="polite" aria-atomic="true">{channels[0]}</output>
+    <button type="button" data-step="1" aria-label="Next channel">→</button>
+  </div>
+</nomad-wheel>
+
+<script>
+  class NomadWheel extends HTMLElement {
+    connectedCallback() {
+      const channels: string[] = JSON.parse(this.dataset.channels!);
+      const wheel = this.querySelector<HTMLButtonElement>(".spin")!;
+      const label = this.querySelector("output")!;
+      const angle = 360 / channels.length;
+      let index = 0;
+      const turn = (step: number) => {
+        index += step;
+        wheel.style.setProperty("--rotation", `${index * angle + angle / 2}deg`);
+        label.value = channels[(index % channels.length + channels.length) % channels.length];
+      };
+      this.querySelectorAll<HTMLButtonElement>("[data-step]").forEach(button => {
+        button.onclick = () => turn(Number(button.dataset.step));
+      });
+      wheel.onclick = () => turn(1);
+      this.onkeydown = event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        turn(event.key === "ArrowLeft" ? -1 : 1);
+      };
+    }
+  }
+  if (!customElements.get("nomad-wheel")) customElements.define("nomad-wheel", NomadWheel);
+</script>
+
+<style>
+  nomad-wheel {
+    display: block;
+    width: min(100%, 416px);
+    margin-inline: auto;
+  }
+  .spin {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .spin::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(50% - 8px);
+    border-block: 8px solid transparent;
+    border-left: 12px solid currentColor;
+  }
+  .spin img {
+    width: 100%;
+    transform: rotate(var(--rotation, 22.5deg));
+    transition: transform 550ms cubic-bezier(.2,.7,.15,1);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  output {
+    text-align: center;
+    width: 10rem;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .controls button {
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    border: 1px solid currentColor;
+  }
+  .controls button:hover { background: #55d7ae; color: #061711; }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .spin img { transition: none; }
+  }
+  @media print {
+    .controls, .spin::before { display: none; }
+    .spin { height: 65mm; padding: 0; }
+    .spin img { height: 65mm; }
+  }
+</style>

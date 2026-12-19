@@ -1,21 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard from "../components/HorizontalCard.astro";
+import Cover from "../components/nomad/Cover.astro";
 ---
 
 <BaseLayout title="Portfolio" sideBarActiveItemID="portfolio">
   <section class="portfolio">
     <h1 class="text-3xl font-bold mb-5">Portfolio</h1>
 
-    <HorizontalCard title="Project 01" desc="Case study coming soon.">
-      <svg slot="preview" aria-hidden="true" viewBox="0 0 210 140">
-        <g transform="rotate(-6 105 70)">
-          <rect x="59" y="34" width="92" height="72" rx="6" />
-          <path d="M59 49h92M68 42h1m6 0h1m6 0h1M111 65h29m-29 9h22m-22 13h13" />
-          <rect x="70" y="60" width="31" height="34" rx="3" fill="var(--highlight)" />
-          <path d="m70 85 10-11 8 9 5-5 8 9M158 31h12m-6-6v12" />
-        </g>
-      </svg>
+    <HorizontalCard
+      title="Nomad Football"
+      badge="UI Design"
+      desc="A matchday journal for football fans. I adapted the app’s interface for iPhone Duo, from checking in at a match to collecting stadium stamps."
+      url="/portfolio/nomad-football/"
+      target="_self"
+    >
+      <div slot="preview" class="nomad-preview">
+        <Cover />
+      </div>
     </HorizontalCard>
     <div class="divider my-0"></div>
 
@@ -35,11 +37,23 @@ import HorizontalCard from "../components/HorizontalCard.astro";
 <style>
   :global(main:has(> section.portfolio)) { width: 100%; }
 
-  svg {
+  .nomad-preview, svg {
     width: min(100%, 13rem);
     flex-shrink: 0;
     border-radius: 0.5rem;
     background: var(--paper);
+  }
+
+  .nomad-preview {
+    background: #eef2ef;
+    aspect-ratio: 3 / 2;
+    display: grid;
+    align-items: center;
+    padding: 6px;
+    overflow: hidden;
+  }
+
+  svg {
     fill: none;
     stroke: var(--accent);
     stroke-width: 2;

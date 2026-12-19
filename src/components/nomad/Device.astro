@@ -1,0 +1,44 @@
+---
+type Shape = "closed" | "open" | "portrait";
+interface Props {
+  screen: string;
+  shape: Shape;
+  alt: string;
+  eager?: boolean;
+}
+
+const { screen, shape, alt, eager = false } = Astro.props;
+const sizes = { closed: [525, 732], open: [1031, 749], portrait: [749, 1031] };
+const [width, height] = sizes[shape];
+---
+
+<span class="device">
+  <img
+    class={shape}
+    src={`/nomad/${screen}.webp`}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+</span>
+
+<style>
+  .device {
+    display: block;
+    filter: drop-shadow(0 10px 12px rgb(7 24 17 / 12%));
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Clip the Figma canvas at the edges of each device bezel. */
+  .closed { clip-path: inset(1.6% 2.8% 1.7% 1% round 3% 16% 16% 3% / 2% 11% 11% 2%); }
+  .open { clip-path: inset(2.7% 2% round 8% / 11%); }
+  .portrait { clip-path: inset(2% 2.7% round 11% / 8%); }
+  @media print {
+    .device { filter: none; }
+  }
+</style>
