@@ -74,15 +74,8 @@ const colours = (m: typeof modes[number]) => ({
         <div>
           <div class="kicker">01 / Design intention</div>
           <h2>From “Hey there” to a paper</h2>
-          <p>I wanted my site to sound like me when I meet someone at a conference. I open with a wave, then introduce my PhD research in plain language. I gave Publications a permanent spot in the menu so readers can go straight to the papers.</p>
         </div>
-        <figure class="seed">
-          <div class="chip">
-            <span>Deep teal</span>
-            <span>#285C63 &nbsp; · &nbsp; RGB 40, 92, 99</span>
-          </div>
-          <figcaption>Deep teal is my shorthand for precision and warmth. I notice small details, have a clear point of view and care about people’s boundaries. That combination inspired both palettes.</figcaption>
-        </figure>
+        <p>I wanted my site to sound like me when I meet someone at a conference. I open with a wave, then introduce my PhD research in plain language. I gave Publications a permanent spot in the menu so readers can go straight to the papers.</p>
       </section>
 
       <section class="exploration">
@@ -271,24 +264,8 @@ const colours = (m: typeof modes[number]) => ({
     gap: 8%;
     align-items: start;
   }
-  .intention { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
-  .chip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 24px;
-    background: #285c63;
-    color: white;
-    border-radius: 12px;
-    min-height: 128px;
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-  }
-  .chip span:first-child { font-family: var(--serif); font-style: italic; font-size: 32px; line-height: 1; }
+  .intention { align-items: center; }
   figcaption { font-size: 15px; color: var(--copy); }
-  .seed figcaption { margin-top: 16px; }
   .boards, .comparisons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
   .boards a { display: block; cursor: zoom-in; border-radius: 12px; }
   .boards img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 24px #151d2314; }
@@ -449,7 +426,6 @@ const colours = (m: typeof modes[number]) => ({
   @media screen and (max-width: 1050px) {
     .intention, .exploration, .system, .readability { gap: 4%; }
     .system, .readability { grid-template-columns: 1fr; gap: 28px; }
-    .chip { padding: 20px; }
   }
   @media screen and (max-width: 820px) {
     .wrap { width: min(680px, 100% - 40px); }
@@ -458,13 +434,11 @@ const colours = (m: typeof modes[number]) => ({
     h1 { font-size: clamp(42px, 11.5vw, 72px); }
     .kicker { font-size: 11px; letter-spacing: .1em; }
     .boards, .comparisons { gap: 16px; }
-    .chip { min-height: 104px; }
     .phone { display: none; }
     .toolbar { justify-content: center; }
     .hint { font-size: 13px; }
   }
   @media screen and (max-width: 570px) {
-    .chip { flex-direction: column; align-items: flex-start; justify-content: space-between; }
     .boards { gap: 12px; }
     .boards figcaption, table { font-size: 14px; }
     td, thead th:not(:first-child) { padding-left: 8px; }
@@ -496,8 +470,6 @@ const colours = (m: typeof modes[number]) => ({
     .kicker { font-size: 8pt; margin-bottom: 2mm; }
     h2 + p { margin-top: 2mm; }
     .intention, .exploration, .system, .readability { gap: 5mm; }
-    .chip { padding: 4mm; min-height: 24mm; font-size: 8pt; }
-    .chip span:first-child { font-size: 16pt; }
     figcaption { font-size: 9pt; }
     .boards, .comparisons { gap: 4mm; }
     .system { break-before: page; }
