@@ -173,16 +173,21 @@ import Windmill from "../../components/nomad/Windmill.astro";
     </section>
 
     <section class="next wrap">
-      <div class="eyebrow">07 / What I’d test next</div>
-      <h2>Can fans find their way without a walkthrough?</h2>
+      <div class="eyebrow">07 / Public beta</div>
+      <h2>What should we improve next?</h2>
+      <p>Nomad Football is a commercial app now in public beta. I’d use three signals to help shape our next release.</p>
       <div class="tasks">
         <div>
-          <h3>From score to check-in</h3>
-          <p>I’d ask fans to find a result, unfold the phone and log that match. I’d track whether they save the right fixture and where they backtrack.</p>
+          <h3>Market response</h3>
+          <p>What draws fans to Nomad, and what brings them back? I’d look at how many return for the next match and whether they check scores, log a game or collect a stamp.</p>
         </div>
         <div>
-          <h3>Windmill or list?</h3>
-          <p>I’d compare the Windmill with a list. Can new users find the photo gallery as quickly? If they miss the rotation gesture, I’d try a small curved arrow as a cue.</p>
+          <h3>Bug reports</h3>
+          <p>I’d work with the team to reproduce reported bugs and prioritise anything that could cost a fan a memory, like a match check-in that fails to save.</p>
+        </div>
+        <div>
+          <h3>Fan feedback</h3>
+          <p>I’d ask fans what they love, what feels awkward and what’s missing. Patterns in their feedback would help me decide which parts of the interface to revisit.</p>
         </div>
       </div>
     </section>
@@ -429,7 +434,7 @@ import Windmill from "../../components/nomad/Windmill.astro";
   .nomad a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   .collection { padding-bottom: 0; }
   .recap { margin-top: var(--space); border-top: 1px solid var(--rule); }
-  .tasks { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+  .tasks { margin-top: 32px; }
   .tasks > div { border-top: 1px solid var(--rule); padding-top: 24px; }
   .sequence {
     margin: 56px auto 0;
