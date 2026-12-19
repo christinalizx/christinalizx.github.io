@@ -1,0 +1,397 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// Capture both themes independently of the visitor's saved preference.
+const modes = [
+  {
+    id: "day", name: "Day", paper: "#F4EFED", sidebar: "#EFD9D1",
+    highlight: "#DDB7AB", accent: "#636650", ink: "#3E3936", copy: "#3E3936",
+    card: "#FFFFFF", line: "#DDB7AB", swatch: "#999B84",
+    alt: "The day homepage on bands of muted olive, ivory and rose, with a blush sidebar and white project cards."
+  },
+  {
+    id: "dark", name: "Dark", paper: "#212A31", sidebar: "#2E3944",
+    highlight: "#124E66", accent: "#A6D2D8", ink: "#F4F6F5", copy: "#D3D9D4",
+    card: "#2E3944", line: "#485E69", swatch: "#748D92",
+    alt: "The dark homepage on bands of slate, teal and blue-grey, with a charcoal page and a teal selection."
+  }
+];
+const roles = [
+  ["Page", "paper"], ["Sidebar", "sidebar"], ["Selection", "highlight"],
+  ["Accent", "accent"], ["Body text", "copy"]
+] as const;
+function luminance(hex: string) {
+  const channels = [1, 3, 5].map(start => parseInt(hex.slice(start, start + 2), 16) / 255);
+  const [r, g, b] = channels.map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function ratio(a: string, b: string) {
+  const x = luminance(a), y = luminance(b);
+  return ((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)).toFixed(2) + ":1";
+}
+const colours = (m: typeof modes[number]) => ({
+  "--surface": m.paper, "--rail": m.sidebar, "--selected": m.highlight,
+  "--link": m.accent, "--title": m.ink, "--text": m.copy, "--tile": m.card, "--edge": m.line
+});
+---
+<BaseLayout standalone title="Designing My Digital Identity | Zixi Li"
+  description="The colour system behind my personal website. Compare the Day and Dark palettes, try them on a project card and see how the text contrasts with each background."
+  image="/identity/day.webp">
+  <main class="identity" id="top">
+    <div class="wrap">
+      <nav aria-label="Project navigation">
+        <a href="/portfolio/">← &nbsp; Portfolio</a>
+        <a href="/">Zixi Li &nbsp; ↗</a>
+      </nav>
+      <header>
+        <div>
+          <div class="kicker">Visual design &nbsp; / &nbsp; Personal website</div>
+          <h1>Designing my <em>digital identity</em></h1>
+          <p>My homepage opens with a wave. A few lines later, I’m explaining my PhD. I wanted the welcome to feel personal and the research to be easy to read.</p>
+          <p>I paired blush with olive for Day and slate with teal for Dark. Both palettes follow the same layout.</p>
+        </div>
+        <div class="boards">
+          {modes.map(m => (
+            <a href={`/identity/${m.id}.webp`} aria-haspopup="dialog" aria-label={`Enlarge ${m.name} palette`}>
+              <img src={`/identity/${m.id}.webp`} width="2400" height="3000" alt={m.alt} />
+              <span>{m.name}<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M7 10h6m-3-3v6m5 2 6 6"/></svg></span>
+            </a>
+          ))}
+        </div>
+      </header>
+
+      <section class="components">
+        <div class="kicker">01 &nbsp; / &nbsp; Colour roles</div>
+        <h2>What changes when the lights go down?</h2>
+        <p>I named colours by role in CSS. Changing the highlight from rose to teal updates the active page in the sidebar and the badge on each project card. <span class="prompt">Try switching modes below.</span></p>
+        <fieldset>
+          <legend class="sr-only">Preview colour mode</legend>
+          <input class="sr-only" type="radio" name="preview" id="day" checked />
+          <input class="sr-only" type="radio" name="preview" id="dark" />
+          <div class="picker">
+            <label for="day">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Day
+            </label>
+            <label for="dark">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>Dark
+            </label>
+          </div>
+          {modes.map(m => (
+            <div class:list={["example",m.id]} style={colours(m)}>
+              <div class="sample" role="group" aria-label={`${m.name} homepage example`}>
+                <div class="rail">
+                  <div class="monogram" aria-hidden="true">ZL</div>
+                  <strong>Home</strong>
+                  <a href="/publications/">Publications</a>
+                  <a href="/portfolio/">Portfolio</a>
+                </div>
+                <div class="content">
+                  <span class="hello">Hey there 👋</span>
+                  <div class="name">I’m Zixi (Christina) Li</div>
+                  <p>I study how AI can support everyday communication between older adults and their families.</p>
+                  <a class="project" href="/portfolio/family-check-ins/">
+                    <img src="/awareness/work.webp" width="474" height="297" loading="lazy" alt="" />
+                    <div><span>UX Research</span><strong>Lightweight Family Check‑ins</strong></div>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <dl class="roles">
+                {roles.map(([label, key]) => (
+                  <div>
+                    <dt><i style={{background:m[key]}}></i>{label}</dt>
+                    <dd>{m[key]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </fieldset>
+      </section>
+
+      <section class="readability">
+        <div class="kicker">02 &nbsp; / &nbsp; Readability</div>
+        <h2>From a swatch to a line of text</h2>
+        <p>The muted olive and blue-grey on my boards work well in large blocks. To give small text like “Hey there” more contrast, I used a deeper olive on ivory and a lighter blue on slate.</p>
+        <div class="comparisons">
+          {modes.map(m => (
+            <div class="specimen" style={colours(m)}>
+              <h3>{m.name} <span>on {m.paper}</span></h3>
+              <dl>
+                {([["Board swatch",m.swatch],["Greeting",m.accent],["Body text",m.copy]] as const).map(([label,hex]) => (
+                  <div>
+                    <dt><i style={{background:hex}}></i>{label}</dt>
+                    <dd><span>{hex}</span><strong>{ratio(hex,m.paper)}</strong></dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <p class="result">Body text has roughly <strong>10:1 contrast</strong> against the page in both modes. These ratios use the colour values in the boards and the site’s CSS.</p>
+      </section>
+
+      <footer>
+        <a href="/portfolio/">← &nbsp; Portfolio</a>
+        <a href="/">Visit my homepage &nbsp; ↗</a>
+      </footer>
+    </div>
+    <dialog aria-label="Palette detail">
+      <form method="dialog"><button aria-label="Close preview">×</button></form>
+      <div class="detail"></div>
+    </dialog>
+  </main>
+</BaseLayout>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const modal = document.querySelector<HTMLDialogElement>(".identity dialog");
+    if (!modal) return;
+    const detail = modal.querySelector(".detail")!;
+    modal.onclick = e => { if (e.target === modal || detail.contains(e.target as Node)) modal.close(); };
+    document.querySelectorAll<HTMLAnchorElement>(".identity .boards a").forEach(link => {
+      link.onclick = e => {
+        if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
+        e.preventDefault();
+        detail.replaceChildren(link.querySelector("img")!.cloneNode());
+        modal.showModal();
+      };
+    });
+  });
+</script>
+
+<style>
+  .identity {
+    --serif: Georgia, "Times New Roman", serif;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.65 "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { width: min(88%, 1088px); margin: auto; }
+  nav, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 16px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  nav a, footer a { padding-block: 12px; }
+  nav a:hover, footer a:hover, .rail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  nav { border-bottom: 1px solid var(--line); }
+  footer { padding-block: 32px; }
+  header {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 6%;
+    align-items: center;
+  }
+  header, section { padding: clamp(64px, 7vw, 96px) 0; border-bottom: 1px solid var(--line); }
+  .kicker {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .14em;
+    margin-bottom: 16px;
+  }
+  h1, h2 { font-family: var(--serif); line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
+  h1 { font-size: clamp(48px, 6vw, 76px); }
+  em { display: block; color: var(--accent); }
+  h2 { font-size: clamp(36px, 4.2vw, 52px); }
+  p { text-wrap: pretty; }
+  header p { max-width: 410px; margin-top: 24px; }
+  header p + p { margin-top: 12px; }
+  section > p { max-width: 680px; margin-top: 20px; }
+  .boards, .comparisons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  .boards a { cursor: zoom-in; }
+  .boards img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 24px #151d2314; }
+  .boards span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .boards a:hover span { color: var(--accent); }
+  fieldset { position: relative; min-width: 0; margin-top: 40px; }
+  .picker {
+    display: flex;
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 40px);
+    padding: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 24px;
+    min-width: 104px;
+    height: 44px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  label svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  #day:checked ~ .picker [for="day"], #dark:checked ~ .picker [for="dark"] {
+    font-weight: 700;
+    background: var(--highlight);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  #day:focus-visible ~ .picker [for="day"], #dark:focus-visible ~ .picker [for="dark"],
+  a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  #day:checked ~ .dark, #dark:checked ~ .day { display: none; }
+  .sample, .specimen {
+    background: var(--surface);
+    color: var(--title);
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .sample { display: grid; grid-template-columns: 26% 1fr; overflow: hidden; }
+  .rail {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 24px;
+    background: var(--rail);
+    font-size: 15px;
+  }
+  .monogram {
+    font: italic 32px/80px var(--serif);
+    width: 80px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--link);
+    text-align: center;
+  }
+  .rail > strong, .rail a { border-radius: 8px; padding: 10px 16px; }
+  .rail > strong, .project div span { background: var(--selected); }
+  .content { padding: 48px 9%; }
+  .hello { color: var(--link); font-size: 17px; }
+  .name { font-weight: 700; font-size: clamp(28px,3vw,40px); letter-spacing: -.04em; line-height: 1.2; margin: 4px 0 12px; }
+  .content p { color: var(--text); max-width: 540px; }
+  .project {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: var(--tile);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+  }
+  .project:hover { border-color: var(--link); }
+  .project img { width: 24%; height: auto; border-radius: 6px; }
+  .project > span { margin-left: auto; font-size: 20px; }
+  .project div span { font-size: 12px; border-radius: 16px; padding: 4px 10px; }
+  .project strong { display: block; line-height: 1.35; margin-top: 8px; font-size: 18px; }
+  .roles { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; margin-top: 24px; }
+  dt { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  i { display: block; flex: none; box-shadow: inset 0 0 0 1px #8885; }
+  .roles i { width: 100%; height: 56px; border-radius: 8px; }
+  .roles dt { align-items: start; flex-direction: column; font-size: 15px; font-weight: 600; }
+  .roles dd, .specimen dd span, .specimen h3 span { font-size: 14px; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .roles dd { color: var(--copy); }
+  .comparisons { margin-top: 40px; gap: 24px; }
+  .specimen { padding: 32px 40px; }
+  .specimen h3 { font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+  .specimen h3 span { color: var(--text); font-weight: 400; margin-left: 4px; }
+  .specimen dl > div, .specimen dd { display: flex; justify-content: space-between; align-items: center; }
+  .specimen dl > div { padding-block: 10px; border-top: 1px solid var(--edge); }
+  .specimen i { width: 24px; height: 24px; border-radius: 50%; }
+  .specimen dd span { color: var(--text); }
+  .specimen dd strong { min-width: 88px; text-align: right; font-variant-numeric: tabular-nums; }
+  .result { font-size: 15px; }
+  dialog { background: transparent; padding: 0; margin: auto; max-width: 96vw; max-height: 98dvh; }
+  dialog::backdrop { background: #101518eb; }
+  .detail :global(img) { width: auto; max-width: 96vw; max-height: calc(98dvh - 64px); cursor: zoom-out; }
+  dialog button { display: block; margin-left: auto; width: 48px; height: 48px; font-size: 32px; color: white; }
+  :global(html:has(.identity dialog[open])) { overflow: hidden; }
+  @media screen and (max-width: 1070px) {
+    .picker { position: static; margin: 0 0 24px; width: fit-content; }
+    .specimen { padding: 24px; }
+    .rail { padding-inline: 12px; }
+    .content { padding: 32px 6%; }
+    fieldset { margin-top: 24px; }
+  }
+  @media screen and (max-width: 860px) {
+    .wrap { width: min(680px, 100% - 48px); }
+    header { grid-template-columns: 1fr; gap: 32px; }
+    h1 { font-size: clamp(42px,11vw,64px); }
+    header p { max-width: 100%; }
+    header, section { padding-block: 48px; }
+    .comparisons { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+    .roles { gap: 8px; }
+    .roles dt, .roles dd { font-size: 13px; }
+  }
+  @media screen and (max-width: 640px) {
+    .kicker { font-size: 11px; letter-spacing: .1em; }
+    .boards { gap: 8px; }
+    .boards img { border-radius: 8px; }
+    .sample { grid-template-columns: 1fr; }
+    .monogram, .project > span { display: none; }
+    .rail { flex-direction: row; justify-content: space-evenly; font-size: 14px; padding: 12px 4px; }
+    .rail > strong, .rail a { padding: 10px 8px; }
+    .content { padding: 24px 16px; }
+    .content p { font-size: 15px; }
+    .project { gap: 10px; padding: 12px; }
+    .project img { width: 31%; }
+    .project strong { font-size: 14px; }
+    .roles { display: block; margin-top: 16px; }
+    .roles div { display: flex; align-items: center; justify-content: space-between; padding-block: 6px; }
+    .roles dt { flex-direction: row; align-items: center; }
+    .roles i { width: 44px; height: 28px; border-radius: 5px; }
+    .specimen { padding: 20px 16px; font-size: 14px; }
+    .specimen dt { gap: 6px; }
+    .specimen dd strong { min-width: 62px; }
+    .specimen dd span { font-size: 12px; }
+    .specimen i { width: 16px; height: 16px; }
+    footer { font-size: 13px; }
+  }
+  @media screen and (max-width: 365px) {
+    .specimen { padding-inline: 12px; }
+    .specimen dl > div { font-size: 13px; }
+    .specimen dd strong { min-width: 54px; }
+    .specimen dd span { font-size: 11px; }
+    .specimen dt { gap: 4px; }
+    .project img { width: 26%; }
+  }
+  @media print {
+    @page { size: A4; margin: 16mm; }
+    .identity { --paper: white; --ink: #3e3936; --copy: #3e3936; --accent: #636650; --line: #ddb7ab; print-color-adjust: exact; font-size: 10pt; }
+    .wrap { width: 100%; }
+    :global(html[data-theme]:has(.identity)) { background: white; }
+    nav, footer, dialog, .picker, fieldset input, .boards svg, .prompt { display: none; }
+    header { display: block; }
+    header p { max-width: none; margin-top: 12px; }
+    h1 { font-size: 34pt; }
+    h1 em { display: inline; }
+    h2 { font-size: 21pt; }
+    header, section { padding: 1mm 0; border: none; }
+    .boards { margin-top: 10mm; }
+    .components { break-before: page; }
+    .components .example { display: block !important; margin-bottom: 4mm; }
+    .sample { grid-template-columns: 1fr 3fr; }
+    .rail, .content { padding: 3mm; }
+    .monogram, .project { display: none; }
+    .roles { margin-top: 2mm; gap: 3mm; }
+    .roles dt, .roles dd { font-size: 8pt; gap: 2px; }
+    .roles i { height: 4mm; border-radius: 2px; }
+    .rail > strong, .rail a { font-size: 10pt; padding: 3px 8px; }
+    .name { font-size: 18pt; margin-bottom: 4px; }
+    .hello { font-size: 11pt; }
+    fieldset, section > p, .comparisons { margin-top: 4mm; }
+    .specimen { padding: 4mm; font-size: 9pt; }
+    .specimen h3 { font-size: 14pt; margin-bottom: 2mm; }
+    .specimen dd span, .specimen h3 span { font-size: 8pt; }
+    .specimen dd strong { min-width: 16mm; }
+    .specimen dl > div { padding-block: 1.5mm; }
+    .specimen i { width: 14px; height: 14px; }
+    .specimen dt { gap: 6px; }
+    .result { font-size: 9pt; }
+  }
+</style>

@@ -30,13 +30,27 @@ import Cover from "../components/nomad/Cover.astro";
     >
       <img slot="preview" class="study-preview" src="/awareness/work.webp" width="474" height="297" alt="" />
     </HorizontalCard>
+    <div class="divider my-0"></div>
+
+    <HorizontalCard
+      title="Designing My Digital Identity"
+      badge="Visual Design"
+      desc="I designed a colour system for this website. Switch between Day and Dark to see how I used colour to guide navigation and keep long reads comfortable."
+      url="/portfolio/digital-identity/"
+      target="_self"
+    >
+      <div slot="preview" class="identity-preview">
+        <img src="/identity/day-small.webp" width="320" height="400" alt="" />
+        <img src="/identity/dark-small.webp" width="320" height="400" alt="" />
+      </div>
+    </HorizontalCard>
   </section>
 </BaseLayout>
 
 <style>
   :global(main:has(> section.portfolio)) { width: 100%; }
 
-  .nomad-preview, .study-preview {
+  .nomad-preview, .study-preview, .identity-preview {
     width: min(100%, 13rem);
     flex-shrink: 0;
     border-radius: 0.5rem;
@@ -57,4 +71,12 @@ import Cover from "../components/nomad/Cover.astro";
     object-fit: cover;
     height: auto;
   }
+
+  .identity-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+  }
+  :global([data-mode="dark"]) .portfolio .identity-preview img { filter: none; }
 </style>
