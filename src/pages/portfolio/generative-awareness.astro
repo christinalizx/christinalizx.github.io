@@ -1,0 +1,341 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const examples = [
+  {
+    file: "expression", alt: "A woman on a sofa holding a cushion close to her chest", width: 471, height: 288,
+    title: "Boredom looked like sadness",
+    evidence: "I grouped “bored” and “lonely” to vary the images. A participant who reported boredom thought she looked sad and worried her mother would think something was wrong.",
+    decision: "I’d accept more repetition to keep the reported emotion intact."
+  },
+  {
+    file: "community", alt: "An older woman packing a box with a teddy bear", width: 475, height: 291,
+    title: "A toy changed the story",
+    evidence: "A teddy bear suggested a project for the grandchildren. The mother had been at a community event. What she wanted her daughter to see was that she was spending time with other people.",
+    decision: "I’d let the sender correct the setting and companions before polishing the scene."
+  },
+  {
+    file: "television", alt: "A woman holding her hands near her face while watching television", width: 472, height: 293,
+    title: "A familiar gesture invited a joke",
+    evidence: "Seeing her mother look tense, the same daughter imagined teasing her about her partner’s choice of TV show. Her mother had reported relaxing while tired.",
+    decision: "I’d show the sender’s own words beside the image and leave room for a family joke."
+  }
+];
+---
+
+<BaseLayout standalone title="Generative Awareness | Zixi Li"
+  description="A ten-day UX study with seven families about the distance between sharing a moment and asking for help."
+  image="/awareness/work.webp">
+  <main class="study" id="top">
+    <div class="wrap">
+      <nav aria-label="Project navigation">
+        <a href="/portfolio/">← &nbsp; Portfolio</a>
+        <a href="/">Zixi Li</a>
+      </nav>
+      <header>
+        <h1>Generative Awareness</h1>
+        <h2>When does a family update sound like a request for help?</h2>
+        <p>A daughter wanted her mother to know how her day was going. Her mother was ready to come over. I studied what happens in the space between those two intentions.</p>
+        <div class="gallery">
+          <img src="/awareness/shopping.webp" width="553" height="282" alt="A grocery trip, illustrated for the study" />
+          <img src="/awareness/walk.webp" width="552" height="309" alt="An older woman walking two dogs" />
+          <img src="/awareness/home.webp" width="546" height="297" alt="A woman wiping a table beside a cat" />
+        </div>
+        <dl class="facts">
+          <div><dt>My role</dt><dd>Lead UX researcher</dd></div>
+          <div><dt>Fieldwork</dt><dd>10 days + interviews</dd></div>
+          <div><dt>Participants</dt><dd>7 families in Canada</dd></div>
+          <div><dt>Stage</dt><dd>Field study · Unbuilt concept</dd></div>
+        </dl>
+      </header>
+
+      <section class="story">
+        <div class="intro">
+          <div>
+            <div class="label">01 / Paired personas</div>
+            <h2>One workday, two different decisions</h2>
+          </div>
+          <p>I started by asking which everyday moments families living apart would want to share. One mother and daughter made me question what a “yes” to sharing actually meant.</p>
+        </div>
+        <div class="pair">
+          <div>
+            <h3>The daughter</h3>
+            <small>Full-time employee and parent</small>
+            <p>She was working from home with a sick child. She selected “content or relaxed” but flagged the sketch as incomplete. It showed her job and left out the care she was juggling.</p>
+            <strong>She wanted understanding without asking for help.</strong>
+          </div>
+          <figure>
+            <img src="/awareness/work.webp" width="474" height="297" alt="A woman looking at a desktop monitor. The sketch shows no child." />
+            <figcaption>The work sketch each reviewed separately</figcaption>
+          </figure>
+          <div>
+            <h3>Her mother</h3>
+            <small>Retired and living independently</small>
+            <p>She read the expression as sadness or anger and would have asked if she could help. When I explained the childcare situation, she said she’d offer to come over.</p>
+            <strong>She wanted to know when to step in.</strong>
+          </div>
+        </div>
+        <small>These profiles paraphrase one family’s interviews. The offer was hypothetical.</small>
+      </section>
+    </div>
+
+    <section class="method band">
+      <div class="wrap">
+        <div class="intro">
+          <div>
+            <div class="label">02 / Research design</div>
+            <h2>How I studied sharing before building a feed</h2>
+          </div>
+          <div>
+            <p>I designed and ran the study, created the sketch libraries and analysed the data. My supervisors took part in the pilot. Their feedback made me consider how caring for young children shapes what adult children share with their own parents.</p>
+            <p>I used the experience sampling method (ESM) to ask about real moments as they happened. Pre-generated sketches let people judge a concrete example in private. The survey never sent it to a relative.</p>
+          </div>
+        </div>
+        <ol class="process">
+          <li><h3>Map routines</h3><p>I asked about typical days and prepared personalised AI sketches with nine expressions per scene.</p></li>
+          <li><h3>Ask in the moment</h3><p>Three or four times a day, each person reported their activity, mood, companions and availability.</p></li>
+          <li><h3>Review the sketch</h3><p>When a match was available, they rated willingness to share the moment as depicted and flagged missing or inaccurate details.</p></li>
+          <li><h3>Compare both sides</h3><p>In separate interviews, I showed relatives only sketches rated willing or very willing. I asked what they saw and what they might do.</p></li>
+        </ol>
+        <div class="results">
+          <div><b>450<em> / 496</em></b>prompts completed</div>
+          <div><b>326</b>usable sketch evaluations</div>
+          <div><b>88.3%</b>willing or very willing to share</div>
+        </div>
+        <p class="note">The 288 positive ratings came from repeated evaluations by 14 people. They measure willingness. Three families also reported sharing some sketches independently.</p>
+      </div>
+    </section>
+
+    <section class="evidence wrap">
+      <div class="intro">
+        <div>
+          <div class="label">03 / Evidence</div>
+          <h2>Which mistakes mattered?</h2>
+        </div>
+        <p>Participants flagged inaccuracies in 49 of 326 evaluations. In 34 of those 49, they were still willing or very willing to share. I went back to the interviews to understand which differences mattered.</p>
+      </div>
+      <div class="examples">
+        {examples.map(item => (
+          <article>
+            <img src={`/awareness/${item.file}.webp`} width={item.width} height={item.height} alt={item.alt} loading="lazy" />
+            <h3>{item.title}</h3>
+            <p>{item.evidence}</p>
+            <strong>{item.decision}</strong>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="proposal band">
+      <div class="wrap">
+        <div class="intro">
+          <div>
+            <div class="label">04 / Proposed interaction</div>
+            <h2>Give the sender the last word</h2>
+          </div>
+          <p>For work scenes, my matching rules ignored companions. That kept more sketches available, but it could obscure childcare. Even after I supplied that context, the mother still wanted to help. I’d let the daughter say both what was happening and what response she wanted.</p>
+        </div>
+        <div class="demo">
+          <div>
+            <h3>Try the daughter’s choices</h3>
+            <p class="note">Illustrative wording for this concept. This preview sends nothing.</p>
+            <label class="check"><input type="checkbox" checked /> Include the childcare context</label>
+            <fieldset>
+              <legend>What response would you like?</legend>
+              <label><input type="radio" name="reply" value="No reply needed" checked /> No reply needed</label>
+              <label><input type="radio" name="reply" value="A message later would be nice" /> A message later would be nice</label>
+              <label><input type="radio" name="reply" value="Help welcome" /> Help welcome</label>
+            </fieldset>
+          </div>
+          <div class="preview-card">
+            <div class="label">Mother’s preview</div>
+            <img src="/awareness/work.webp" alt="The work sketch stays the same as the message changes" width="474" height="297" loading="lazy" />
+            <div aria-live="polite" aria-atomic="true">
+              <p>Working from home<span data-context> with a sick child</span>.</p>
+              <strong data-reply>No reply needed</strong>
+            </div>
+          </div>
+        </div>
+        <div class="choices">
+          <div><h3>Accuracy or play?</h3><p>Keep playful embellishments optional. If the sketch is meant to reassure, distinguish what the sender confirmed from what AI added.</p></div>
+          <div><h3>Understanding or space?</h3><p>A response preference adds a step. I’d make it optional and let the sender choose who sees each update or keep it private.</p></div>
+          <div><h3>Automation or reassurance?</h3><p>One daughter welcomed a prearranged sign of affection. Another valued recent input from her mother. I’d show when the sender last confirmed the details.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap reflection">
+      <div class="label">05 / What I’d test next</div>
+      <h2>Can a family read the same intention?</h2>
+      <p>My survey combined the moment and its depiction in one rating. Next time I’d ask separately whether the person wants to share the moment, accepts the sketch and wants contact.</p>
+      <p>I’d compare a sketch alone with a sketch carrying a response preference. I’d measure how often relatives correctly anticipate the sender’s wishes, alongside the effort of preparing each update. If the extra choice slows people down without improving understanding, I’d keep it available on demand.</p>
+      <small>This concept hasn’t been tested. Seven families can reveal a misunderstanding, but they can’t tell me how often it would happen in a live product.</small>
+    </section>
+    <footer class="wrap"><a href="/portfolio/">← &nbsp; Portfolio</a><a href="#top">Back to top &nbsp; ↑</a></footer>
+  </main>
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const demo = document.querySelector<HTMLElement>(".study .demo");
+    if (!demo) return;
+    const update = () => {
+      demo.querySelector<HTMLElement>("[data-context]")!.hidden =
+        !demo.querySelector<HTMLInputElement>("input[type=checkbox]")!.checked;
+      demo.querySelector("[data-reply]")!.textContent =
+        demo.querySelector<HTMLInputElement>("input[name=reply]:checked")!.value;
+    };
+    demo.onchange = update;
+    update();
+  });
+</script>
+
+<style>
+  .study {
+    --ink: #202a39;
+    --copy: #414c5c;
+    --muted: #576578;
+    --sheet: #fffefa;
+    --wash: #f3f1eb;
+    --line: #d5d7d5;
+    --accent: #824052;
+    --gap: clamp(64px, 7vw, 104px);
+    background: var(--sheet);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  @media screen {
+    :global([data-mode="dark"]) .study {
+      --ink: #f6f4ef;
+      --copy: #d7dce3;
+      --muted: #b6c1cc;
+      --sheet: #1b222d;
+      --wash: #242e3b;
+      --line: #44505f;
+      --accent: #f2b8bc;
+    }
+  }
+  .wrap { width: min(88%, 1088px); margin-inline: auto; }
+  nav, footer { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
+  footer { border-top: 1px solid var(--line); padding-block: 32px; }
+  a { padding-block: 12px; font-size: 14px; font-weight: 600; }
+  a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  header, .reflection { text-align: center; }
+  header { padding-top: 40px; }
+  h1, h2, h3 { font-weight: 700; line-height: 1.14; text-wrap: balance; }
+  h1 { font-size: min(7.05vw, 88px); font-weight: 900; letter-spacing: -.04em; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.035em; }
+  h3 { font-size: 21px; letter-spacing: -.025em; }
+  header h2 { max-width: 720px; margin: 40px auto 16px; }
+  p, strong, dd, label, legend { font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+  p { color: var(--copy); }
+  header p, .reflection p, .reflection small { max-width: 630px; margin-inline: auto; }
+  p + p, .reflection p, p + strong, h3 + p, small + p { margin-top: 16px; }
+  strong { display: block; color: var(--accent); line-height: 1.45; }
+  .label, dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .11em; color: var(--accent); }
+  .label { margin-bottom: 16px; }
+  img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .gallery, .facts, .intro, .pair, .process, .results, .examples, .demo, .choices {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+  }
+  .gallery, .examples, .choices, .results { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .gallery { gap: 12px; margin-block: 48px 32px; }
+  .gallery img, article img { aspect-ratio: 5 / 3; object-fit: cover; }
+  .facts { grid-template-columns: 1fr 1fr 1fr 1.45fr; text-align: left; border-bottom: 1px solid var(--line); padding-bottom: 32px; gap: 16px; }
+  dd { margin-top: 4px; font-weight: 600; }
+  section { padding-block: var(--gap); }
+  .intro { grid-template-columns: 5fr 6fr; gap: 8%; margin-bottom: 48px; }
+  .pair { grid-template-columns: 1fr 1.22fr 1fr; align-items: center; }
+  small, figcaption, .note { display: block; font-size: 14px; color: var(--muted); line-height: 1.55; margin-top: 8px; }
+  figcaption, .story > small { text-align: center; }
+  .story > small, .reflection small { margin-top: 32px; }
+  .band { background: var(--wash); }
+  .process { grid-template-columns: repeat(4,1fr); gap: 12px; align-items: stretch; padding: 0; list-style: none; counter-reset: steps; }
+  .process li { counter-increment: steps; padding: 24px; border-radius: 16px; color: #222d40; background: #f4e9ba; }
+  .process li:nth-child(2) { background: #ecd6d8; }
+  .process li:nth-child(3) { background: #d9e4ee; }
+  .process li:nth-child(4) { background: #f5e2cc; }
+  .process li::before { content: counter(steps, decimal-leading-zero); display: block; font-weight: 700; margin-bottom: 24px; }
+  .process p { color: #343c4b; font-size: 15px; margin-top: 12px; }
+  .results { margin: 48px 0 24px; text-align: center; align-items: stretch; }
+  .results div { font-size: 15px; }
+  .results b { display: block; font-size: clamp(36px,4vw,52px); letter-spacing: -.05em; line-height: 1.24; }
+  .results em { font-size: .55em; font-style: normal; color: var(--muted); }
+  .results + .note { max-width: 640px; margin-inline: auto; text-align: center; }
+  article img { margin-bottom: 24px; }
+  .demo { grid-template-columns: 1fr 1fr; align-items: center; padding: 48px 8%; gap: 8%; background: var(--sheet); border-radius: 24px; }
+  .check { margin: 16px 0; border-bottom: 1px solid var(--line); padding-block: 12px; }
+  label { display: flex; gap: 12px; align-items: center; cursor: pointer; min-height: 44px; }
+  input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); }
+  legend { font-weight: 700; margin-bottom: 8px; }
+  .preview-card { padding: 24px; border-radius: 16px; background: var(--wash); }
+  .preview-card p { margin-block: 16px 4px; }
+  .choices { margin-top: 48px; }
+  .reflection h2 { margin-bottom: 24px; }
+  @media screen and (max-width: 920px) {
+    .process, .facts { grid-template-columns: 1fr 1fr; }
+    .demo { padding: 32px; gap: 24px; }
+    .pair { grid-template-columns: 1fr 1fr; }
+    .pair figure { grid-column: 1 / -1; grid-row: 1; width: min(100%, 420px); margin: auto; }
+    .examples { gap: 20px; }
+  }
+  @media screen and (max-width: 720px) {
+    .wrap { width: calc(100% - 40px); }
+    header { padding-top: 16px; }
+    h1 { font-size: 11.5vw; line-height: 1; }
+    header h2 { margin-top: 24px; font-size: 25px; }
+    .gallery { margin-block: 32px; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gallery img { border-radius: 10px; }
+    .gallery img:nth-child(2) { grid-column: 1/-1; grid-row: 1; aspect-ratio: 2.25; object-position: 50% 45%; }
+    dd, .results div { font-size: 14px; }
+    .intro, .pair, .examples, .demo, .choices { grid-template-columns: 1fr; gap: 32px; }
+    .intro { gap: 16px; margin-bottom: 32px; }
+    .label, dt { font-size: 11px; }
+    .label { margin-bottom: 8px; }
+    .results { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+    .results div { text-align: left; display: grid; grid-template-columns: 44% 1fr; align-items: center; }
+    .results b { font-size: 30px; }
+    .results + .note { text-align: left; }
+    .demo, .preview-card { padding: 16px; }
+    article img { margin-bottom: 16px; }
+    .process li { padding: 16px; }
+    .process li::before { margin-bottom: 8px; }
+  }
+  @media screen and (max-width: 510px) {
+    .process { grid-template-columns: 1fr; }
+    .process li::before { float: left; margin-right: 12px; }
+  }
+  @media print {
+    @page { size: A4 portrait; margin: 13mm; }
+    :global(html[data-theme]:has(.study)) { background: white; }
+    .study { --gap: 7mm; --sheet: white; print-color-adjust: exact; }
+    .wrap { width: 100%; }
+    nav, footer { display: none; }
+    header { padding-top: 4mm; }
+    h1 { font-size: 40pt; }
+    h2 { font-size: 17pt; }
+    header h2 { margin-top: 7mm; max-width: 118mm; }
+    h3 { font-size: 12pt; }
+    p, dd, strong, label, legend, .process p, .results div { font-size: 9.5pt; line-height: 1.4; }
+    small, figcaption, .note, .label, dt { font-size: 8pt; }
+    .method, .evidence { padding-block: 4mm; }
+    .method p, article p, article strong { font-size: 9pt; line-height: 1.3; }
+    article strong, article p, .process p { margin-top: 2mm; }
+    .band { background: white; break-before: page; }
+    .intro, .examples, .choices, .pair, .demo { gap: 5mm; }
+    .intro, article img { margin-bottom: 4mm; }
+    .gallery img { height: 34mm; }
+    article img { height: 29mm; }
+    .method .note { font-size: 8pt; }
+    .process { gap: 2mm; }
+    .process li { padding: 3mm; }
+    .process li::before, .label { margin-bottom: 2mm; }
+    .results, .choices { margin-block: 4mm 2mm; }
+    .results b { font-size: 22pt; }
+    .demo { padding: 6mm; border: 1px solid var(--line); }
+    .preview-card { padding: 4mm; }
+    label { min-height: 8mm; }
+    .pair, article, .demo, .reflection { break-inside: avoid; }
+  }
+</style>

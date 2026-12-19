@@ -21,15 +21,14 @@ import Cover from "../components/nomad/Cover.astro";
     </HorizontalCard>
     <div class="divider my-0"></div>
 
-    <HorizontalCard title="Project 02" desc="Case study coming soon.">
-      <svg slot="preview" aria-hidden="true" viewBox="0 0 210 140">
-        <g transform="rotate(6 105 70)">
-          <rect x="69" y="28" width="60" height="84" rx="5" />
-          <path d="M80 24v9m13-9v9m13-9v9m13-9v9M81 47h36M81 58h25M81 69h31M81 96q6-20 10-9t12 0" />
-          <path d="m116 96 22-54q2-5 7-3t4 7l-22 54-10 10z" fill="var(--highlight)" />
-          <path d="m116 96 11 4m8-50 11 4M49 53h12m-6-6v12" />
-        </g>
-      </svg>
+    <HorizontalCard
+      title="Generative Awareness"
+      badge="UX Research"
+      desc="When does a family update sound like a request for help? I studied how seven families interpreted AI sketches of everyday life."
+      url="/portfolio/generative-awareness/"
+      target="_self"
+    >
+      <img slot="preview" class="study-preview" src="/awareness/work.webp" width="474" height="297" alt="" />
     </HorizontalCard>
   </section>
 </BaseLayout>
@@ -37,7 +36,7 @@ import Cover from "../components/nomad/Cover.astro";
 <style>
   :global(main:has(> section.portfolio)) { width: 100%; }
 
-  .nomad-preview, svg {
+  .nomad-preview, .study-preview {
     width: min(100%, 13rem);
     flex-shrink: 0;
     border-radius: 0.5rem;
@@ -53,11 +52,9 @@ import Cover from "../components/nomad/Cover.astro";
     overflow: hidden;
   }
 
-  svg {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .study-preview {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    height: auto;
   }
 </style>
