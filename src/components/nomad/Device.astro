@@ -9,10 +9,14 @@ interface Props {
 
 const { screen, shape, alt, eager = false } = Astro.props;
 const sizes = { closed: [525, 732], open: [1031, 749], portrait: [749, 1031] };
+const Frame = alt ? "a" : "span";
 const [width, height] = sizes[shape];
 ---
 
-<span class="device">
+<Frame
+  class="device"
+  {...(alt ? { href: `/nomad/${screen}.webp`, "aria-haspopup": "dialog", "aria-label": `Enlarge screen: ${alt}` } : {})}
+>
   <img
     class={shape}
     src={`/nomad/${screen}.webp`}
@@ -22,13 +26,14 @@ const [width, height] = sizes[shape];
     loading={eager ? "eager" : "lazy"}
     decoding="async"
   />
-</span>
+</Frame>
 
 <style>
   .device {
     display: block;
     filter: drop-shadow(0 10px 12px rgb(7 24 17 / 12%));
   }
+  a.device { width: 100%; cursor: zoom-in; }
   img {
     display: block;
     width: 100%;

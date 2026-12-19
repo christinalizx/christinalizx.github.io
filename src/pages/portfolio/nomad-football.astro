@@ -121,12 +121,39 @@ import Windmill from "../../components/nomad/Windmill.astro";
         </figure>
       </div>
     </section>
+    <dialog aria-label="Screen preview">
+      <form method="dialog">
+        <button type="submit" aria-label="Close preview">×</button>
+      </form>
+      <div class="preview"></div>
+    </dialog>
     <footer class="wrap">
       <a href="/portfolio/"><span aria-hidden="true">←</span> Portfolio</a>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
   </main>
 </BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const viewer = document.querySelector<HTMLDialogElement>(".nomad dialog");
+    if (!viewer) return;
+    const stage = viewer.querySelector(".preview")!;
+    viewer.onclick = (event) => {
+      if (event.target === viewer || stage.contains(event.target as Node)) viewer.close();
+    };
+    document.querySelectorAll<HTMLAnchorElement>(".nomad a.device").forEach(link => {
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const screen = link.querySelector("img")!.cloneNode() as HTMLImageElement;
+        screen.loading = "eager";
+        stage.replaceChildren(screen);
+        viewer.showModal();
+      };
+    });
+  });
+</script>
 
 <style>
   .nomad {
@@ -174,9 +201,9 @@ import Windmill from "../../components/nomad/Windmill.astro";
   header, .recap { text-align: center; }
   header { padding: 32px 0 var(--space); }
   h1 {
-    font-size: min(9.2vw, 112px);
+    font-size: min(9vw, 108px);
     font-weight: 900;
-    letter-spacing: -.07em;
+    letter-spacing: -.026em;
     line-height: 1;
     text-transform: uppercase;
     white-space: nowrap;
@@ -185,7 +212,7 @@ import Windmill from "../../components/nomad/Windmill.astro";
   h2 {
     font-weight: 700;
     font-size: clamp(28px, 3vw, 40px);
-    letter-spacing: -.04em;
+    letter-spacing: -.03em;
     line-height: 1.13;
     text-wrap: balance;
   }
@@ -258,11 +285,35 @@ import Windmill from "../../components/nomad/Windmill.astro";
     align-items: start;
     gap: 32px;
   }
+  dialog {
+    background: transparent;
+    margin: auto;
+    border: none;
+    padding: 0;
+    max-width: 100vw;
+    max-height: 100dvh;
+  }
+  dialog::backdrop { background: rgb(3 10 8 / 92%); }
+  dialog button {
+    display: block;
+    margin-left: auto;
+    width: 48px;
+    height: 48px;
+    font-size: 32px;
+    color: white;
+  }
+  .preview :global(img) {
+    cursor: zoom-out;
+    width: auto;
+    max-width: 98vw;
+    max-height: calc(100dvh - 96px);
+  }
+  :global(html:has(.nomad dialog[open])) { overflow: hidden; }
   @media screen and (max-width: 760px) {
     .nomad { --space: 64px; }
     .wrap { width: calc(100% - 48px); }
     header { padding-top: 24px; }
-    h1 { font-size: 9.7vw; }
+    h1 { font-size: 8.7vw; }
     .artwork { width: 100%; margin: 24px auto 32px; }
     h2 { font-size: 28px; }
     .eyebrow { font-size: 11px; margin-bottom: 8px; }
@@ -295,7 +346,7 @@ import Windmill from "../../components/nomad/Windmill.astro";
     }
     :global(html[data-theme]:has(.nomad)) { background: #fff; }
     .wrap { width: 100%; }
-    nav, footer, .interactive p { display: none; }
+    nav, footer, dialog, .interactive p { display: none; }
     h1 { font-size: 50pt; }
     h2 { font-size: 17pt; }
     p { font-size: 10pt; line-height: 1.5; }
