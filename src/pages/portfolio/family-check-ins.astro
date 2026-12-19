@@ -62,7 +62,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
       </nav>
       <header>
         <div class="label">Family Check-ins · UX case study</div>
-        <h1>A family check-in without the pressure to reply</h1>
+        <h1>A lightweight family check-in without the pressure to reply</h1>
         <p>A dog walk can feel too ordinary to text about. A difficult day might prompt an unwanted call. I explored how older parents and adult children living apart could use AI sketches to share either moment.</p>
         <div class="gallery">
           <img src="/awareness/shopping.webp" width="553" height="282" alt="An illustrated grocery trip" />
@@ -108,10 +108,17 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
       <h2>Ordinary moments became worth sharing</h2>
       <p class="finding">Some families shared sketches on their own. Familiar routines gave them a reason to reach out, even on days when they had little news.</p>
       <div class="voices">
-        <div><h3>Recognition</h3><p>A father knew his son walked the dog. What he enjoyed was seeing the two of them together.</p></div>
-        <div><h3>Reassurance</h3><p>For a daughter, a sketch of her mother out walking the dogs was a welcome sign of an ordinary morning.</p></div>
+        <div>
+          <h3>Recognition</h3>
+          <blockquote>“You know it anyway, but now you visualize it and see it.”</blockquote>
+          <small>Father, seeing his son with the dog</small>
+        </div>
+        <div>
+          <h3>Reassurance</h3>
+          <blockquote>“If he’s out for a walk, he’s doing okay.”</blockquote>
+          <small>Daughter, recognising her mother’s dog after he’d been ill</small>
+        </div>
       </div>
-      <p class="note">Interview perspectives, paraphrased for privacy.</p>
     </section>
     <section class="decisions wrap">
       <div class="intro">
@@ -320,8 +327,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
   .finding { max-width: 680px; margin-top: 16px; }
   .voices > div { border-left: 2px solid var(--accent); padding-left: 24px; }
   .voices h3 { color: var(--accent); }
-  .voices p { margin-top: 8px; }
-  .evidence .note { margin-top: 24px; }
+  .voices blockquote { margin-top: 12px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; }
   article img { margin-bottom: 24px; }
   .demo { grid-template-columns: 1fr 1.15fr; align-items: center; padding: 32px 8%; gap: 8%; }
   .study [hidden] { display: none !important; }
@@ -429,7 +435,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     .decisions { border: none; }
     .method .intro { padding-bottom: 4mm; margin-bottom: 5mm; }
     .evidence { padding-block: 6mm 0; }
-    .finding, .evidence .note { margin-top: 2mm; }
+    .finding { margin-top: 2mm; }
     .demo { padding: 5mm 6mm; align-items: start; }
     .demo > div { align-self: start; }
     .switcher { display: block; }
@@ -446,7 +452,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     .people p { font-size: 10pt; }
     .voices { gap: 5mm; margin-top: 4mm; }
     .voices > div { padding-left: 3mm; }
-    .voices p { margin-top: 1mm; }
+    .voices blockquote { margin-top: 1mm; font-size: 11pt; }
     .takeaway { margin-block: 2mm; padding-top: 2mm; }
     .switcher button, .picker { display: none; }
     .explorer { padding-block: 2mm; margin-bottom: 3mm; }
