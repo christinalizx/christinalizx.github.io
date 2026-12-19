@@ -91,7 +91,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
         ))}
       </div>
     </section>
-    <section class="method band">
+    <section class="method band" id="methods">
       <div class="wrap">
         <div class="intro">
           <div>
@@ -100,6 +100,24 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
           </div>
           <p>Would you show this to someone in your family? Asking about a specific moment gave people something concrete to react to, from the expression on a face to a missing detail.</p>
         </div>
+        <ol class="process" aria-label="Research methods">
+          <li>
+            <h3>Initial survey</h3>
+            <p>Each person described their daily routines and customised an avatar without uploading a photo.</p>
+          </li>
+          <li>
+            <h3>Sketch library</h3>
+            <p>I used each avatar to illustrate familiar moments, from walking the dog to watching TV.</p>
+          </li>
+          <li>
+            <h3>10-day ESM</h3>
+            <p>I used experience sampling to ask what people were doing and whether they’d share the sketch.</p>
+          </li>
+          <li>
+            <h3>Final interviews</h3>
+            <p>I interviewed family members separately to compare what one person meant with what the other understood.</p>
+          </li>
+        </ol>
         <CheckInFlow />
       </div>
     </section>
@@ -311,7 +329,22 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
   .examples { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 48px; }
   .evidence { padding-bottom: 48px; }
   .decisions { padding-top: 48px; border-top: 1px solid var(--line); }
-  .method .intro { padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  .process {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 48px;
+    padding: 0 0 48px;
+    border-bottom: 1px solid var(--line);
+    list-style: none;
+    counter-reset: steps;
+  }
+  .process li { counter-increment: steps; padding: 24px; border-radius: 16px; color: #222d40; background: #f4e9ba; }
+  .process li:nth-child(2) { background: #ecd6d8; }
+  .process li:nth-child(3) { background: #d9e4ee; }
+  .process li:nth-child(4) { background: #f5e2cc; }
+  .process li::before { content: counter(steps, decimal-leading-zero); display: block; font-weight: 700; margin-bottom: 24px; }
+  .process p { color: #343c4b; font-size: 15px; margin-top: 12px; }
   .pair { margin-top: 40px; }
   .gallery { gap: 12px; margin-block: 48px 32px; }
   .gallery img, article img { aspect-ratio: 5 / 3; object-fit: cover; }
@@ -375,7 +408,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
   .reflection { padding-top: 0; }
   .reflection h2 { margin-bottom: 24px; }
   @media screen and (max-width: 920px) {
-    .people, .facts { grid-template-columns: 1fr 1fr; }
+    .people, .process, .facts { grid-template-columns: 1fr 1fr; }
     .demo { padding: 32px; gap: 24px; }
     .pair { grid-template-columns: 1fr 1fr; }
     .pair figure { grid-column: 1 / -1; grid-row: 1; width: min(100%, 420px); margin: auto; }
@@ -393,7 +426,9 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     .intro { gap: 16px; margin-bottom: 32px; }
     .label, dt { font-size: 11px; }
     .label { margin-bottom: 8px; }
-    .method .intro { padding-bottom: 24px; }
+    .process { margin-bottom: 32px; padding-bottom: 32px; }
+    .process li { padding: 16px; }
+    .process li::before { margin-bottom: 8px; }
     .demo, .preview-card { padding: 16px; }
     article img { margin-bottom: 16px; }
     .voices { grid-template-columns: 1fr; gap: 24px; }
@@ -409,6 +444,10 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     .picker button { padding: 2px; min-width: 0; }
     .picker img { width: 100%; height: 44px; }
     .demo { gap: 16px; }
+  }
+  @media screen and (max-width: 510px) {
+    .process { grid-template-columns: 1fr; }
+    .process li::before { float: left; margin-right: 12px; }
   }
   @media print {
     @page { size: A4 portrait; margin: 11mm; }
@@ -437,7 +476,11 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
 
     .pair { margin-top: 4mm; }
     .decisions { border: none; }
-    .method .intro { padding-bottom: 4mm; margin-bottom: 5mm; }
+    .process { gap: 2mm; padding-bottom: 3mm; margin-bottom: 4mm; break-inside: avoid; }
+    .process li { padding: 2.5mm; border-radius: 3mm; }
+    .process h3 { font-size: 10pt; }
+    .process li::before { float: left; font-size: 9pt; line-height: 1.2; margin: 0 1mm 0 0; }
+    .process p { margin-top: 1.5mm; font-size: 8.5pt; line-height: 1.28; }
     .evidence { padding-block: 6mm 0; }
     .finding { margin-top: 2mm; }
     .demo { padding: 5mm 6mm; align-items: start; }
