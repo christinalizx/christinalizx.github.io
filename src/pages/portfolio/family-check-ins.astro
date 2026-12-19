@@ -1,0 +1,462 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CheckInFlow from "../../components/CheckInFlow.astro";
+
+const personas = [
+  { name: "Mother", need: "Wants to know when her daughter could use a hand with childcare." },
+  { name: "Daughter", need: "Juggles work and parenting. Wants Mum to understand a busy day without feeling obliged to help." },
+  { name: "Father", need: "Enjoys glimpses of his son’s life with the dog, even when there’s no news." },
+  { name: "Son", need: "Hopes sharing his workouts will encourage his parents to try a few exercises." }
+];
+
+const examples = [
+  {
+    file: "exercise", alt: "A man in running clothes jogging with a dog", width: 407, height: 253,
+    title: "A more flattering outfit",
+    evidence: "A son preferred the workout clothes in his sketch to what he actually wore. He felt more comfortable sharing it.",
+    decision: "Let people choose how they appear."
+  },
+  {
+    file: "expression", alt: "A woman on a sofa holding a cushion", width: 471, height: 288,
+    title: "Boredom looked like sadness",
+    evidence: "A daughter felt bored. Her sketch looked so sad that she worried her mother would think something was wrong.",
+    decision: "Let the sender change an expression that feels wrong."
+  },
+  {
+    file: "community", alt: "A woman packing a box with a teddy bear", width: 475, height: 291,
+    title: "A toy changed the story",
+    evidence: "A daughter saw the teddy bear and thought of the grandchildren. Her mother was socialising at a community event.",
+    decision: "Make it easy to clarify who was there."
+  },
+  {
+    file: "television", alt: "A woman watching TV with her hands near her face", width: 472, height: 293,
+    title: "A family joke",
+    evidence: "A mother felt tired. Her daughter read the tense expression as a chance to joke about the TV show.",
+    decision: "Pair the image with the sender’s own words."
+  }
+];
+
+const scenarios = [
+  { file: "work", alt: "A woman working at a computer", title: "Work and childcare", from: "Daughter", to: "Mother",
+    caption: "Working from home.", detail: "My little one is home sick today.", cue: "No reply needed" },
+  { ...examples[0], title: "Exercise", from: "Son", to: "Father",
+    caption: "Just finished exercising.", detail: "Want to try a few stretches together?", cue: "Message me later" },
+  { ...examples[1], title: "Downtime", from: "Daughter", to: "Mother",
+    caption: "A quiet afternoon.", detail: "A little bored, but I’m doing fine.", cue: "No reply needed" },
+  { ...examples[2], title: "Community event", from: "Mother", to: "Daughter",
+    caption: "Packing boxes.", detail: "I’m with friends at a community event.", cue: "No reply needed" },
+  { ...examples[3], title: "TV night", from: "Mother", to: "Daughter",
+    caption: "Watching TV.", detail: "I’m tired after a long day.", cue: "Message me later" }
+];
+const cues = ["No preference", "No reply needed", "Message me later", "Help welcome"];
+---
+
+<BaseLayout standalone title="Family Check-ins | Zixi Li"
+  description="A UX case study exploring how older parents and adult children could use AI-generated sketches to share everyday moments."
+  image="/awareness/work.webp">
+  <main class="study" id="top">
+    <div class="wrap">
+      <nav aria-label="Project navigation">
+        <a href="/portfolio/">← &nbsp; Portfolio</a>
+        <a href="/">Zixi Li</a>
+      </nav>
+      <header>
+        <div class="label">Family Check-ins · UX case study</div>
+        <h1>A family check-in without the pressure to reply</h1>
+        <p>A dog walk can feel too ordinary to text about. A difficult day might prompt an unwanted call. I explored how older parents and adult children living apart could use AI sketches to share either moment.</p>
+        <div class="gallery">
+          <img src="/awareness/shopping.webp" width="553" height="282" alt="An illustrated grocery trip" />
+          <img src="/awareness/walk.webp" width="552" height="309" alt="An older woman walking two dogs" />
+          <img src="/awareness/home.webp" width="546" height="297" alt="A woman wiping a table beside a cat" />
+        </div>
+        <dl class="facts">
+          <div><dt>My role</dt><dd>I designed the surveys and sketches, interviewed families and built the interactive concept below.</dd></div>
+          <div><dt>Team</dt><dd>I led the project independently. My supervisors took part in the pilot and offered feedback.</dd></div>
+          <div><dt>Platform</dt><dd>Mobile surveys in Qualtrics, connected to a web service for sketch selection.</dd></div>
+          <div><dt>Constraint</dt><dd>Without a live app, I used prepared sketches to explore what people would share.</dd></div>
+        </dl>
+      </header>
+    </div>
+    <section class="personas wrap">
+      <div class="label">01 / Personas</div>
+      <h2>What does each person want from a check-in?</h2>
+      <p class="note">Two illustrative family pairs based on what I heard in interviews.</p>
+      <div class="people">
+        {personas.map(person => (
+          <div>
+            <div class="portrait" aria-hidden="true"><img src="/awareness/personas.webp" width="800" height="800" alt="" /></div>
+            <h3>{person.name}</h3>
+            <p>{person.need}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="method band">
+      <div class="wrap">
+        <div class="intro">
+          <div>
+            <div class="label">02 / Research approach</div>
+            <h2>Using AI-generated sketches as research probes</h2>
+          </div>
+          <p>Would you show this to someone in your family? Asking about a specific moment gave people something concrete to react to, from the expression on a face to a missing detail.</p>
+        </div>
+        <CheckInFlow />
+      </div>
+    </section>
+    <section class="evidence wrap" id="insights">
+      <div class="label">03 / What I learned</div>
+      <h2>Ordinary moments became worth sharing</h2>
+      <p class="finding">Some families shared sketches on their own. Familiar routines gave them a reason to reach out, even on days when they had little news.</p>
+      <div class="voices">
+        <div><h3>Recognition</h3><p>A father knew his son walked the dog. What he enjoyed was seeing the two of them together.</p></div>
+        <div><h3>Reassurance</h3><p>For a daughter, a sketch of her mother out walking the dogs was a welcome sign of an ordinary morning.</p></div>
+      </div>
+      <p class="note">Interview perspectives, paraphrased for privacy.</p>
+    </section>
+    <section class="decisions wrap">
+      <div class="intro">
+        <div>
+          <div class="label">04 / Design trade-offs</div>
+          <h2>Which details mattered?</h2>
+        </div>
+        <p>People sometimes welcomed a flattering change. They hesitated when a detail might make someone worry. I used that distinction to decide what senders should be able to edit.</p>
+      </div>
+      <div class="examples">
+        {examples.map(item => (
+          <article>
+            <img src={`/awareness/${item.file}.webp`} width={item.width} height={item.height} alt={item.alt} loading="lazy" />
+            <h3>{item.title}</h3>
+            <p>{item.evidence}</p>
+            <strong>{item.decision}</strong>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="story band">
+      <div class="wrap">
+        <div class="label">05 / Design iteration</div>
+        <h2>When a busy day sounds like a request for help</h2>
+        <div class="pair">
+          <div>
+            <h3>What I missed</h3>
+            <p>The pilot drew my attention to working parents. This sketch captured the work but missed the childcare that made this day so busy.</p>
+          </div>
+          <figure>
+            <img src="/awareness/work.webp" width="474" height="297" alt="A woman working at a computer with no child in view" />
+            <figcaption>Early sketch · Working from home</figcaption>
+          </figure>
+          <div>
+            <h3>What context couldn’t fix</h3>
+            <p>Once I explained the childcare situation, the mother wanted to offer help. Her daughter just wanted her to understand why the day was busy.</p>
+          </div>
+        </div>
+        <p class="takeaway"><b>My design decision</b> &nbsp; I separated two choices. What should my family know? What kind of reply would I welcome?</p>
+      </div>
+    </section>
+    <section class="proposal wrap" id="interaction">
+      <div class="intro">
+        <div>
+          <div class="label">06 / Interaction concept</div>
+          <h2>What response would you welcome?</h2>
+        </div>
+        <p>People were often happy to share a moment even when they couldn’t talk. Try changing what a relative sees and whether a reply is welcome.</p>
+      </div>
+      <div class="explorer" role="region" aria-label="Family update examples">
+        <div class="switcher">
+          <button type="button" data-step="-1" aria-label="Previous example">←</button>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="label" data-count>Example 1 of {scenarios.length}</div>
+            <h3 data-title>{scenarios[0].title}</h3>
+          </div>
+          <button type="button" data-step="1" aria-label="Next example">→</button>
+        </div>
+        <div class="picker" role="group" aria-label="Choose an example">
+          {scenarios.map((scene,i) => (
+            <button type="button" aria-label={scene.title} aria-pressed={i === 0 ? "true" : "false"}>
+              <img src={`/awareness/${scene.file}.webp`} alt="" width="96" height="60" loading="lazy" />
+            </button>
+          ))}
+        </div>
+        {scenarios.map((scene,i) => (
+          <div class="demo" hidden={i !== 0} data-name={scene.title}>
+            <div>
+              <h3>{scene.from}’s update</h3>
+              <label><input type="checkbox" data-image checked /> Include the sketch</label>
+              <label class="check"><input type="checkbox" data-extra checked /> Add a detail</label>
+              <p class="detail">{scene.detail}</p>
+              <fieldset>
+                <legend>Reply preference</legend>
+                {cues.map(cue => (
+                  <label><input type="radio" name={`reply-${i}`} value={cue} checked={cue === scene.cue} /> {cue}</label>
+                ))}
+              </fieldset>
+            </div>
+            <div class="preview-card">
+              <div class="label">{scene.to}’s preview</div>
+              <img src={`/awareness/${scene.file}.webp`} alt={scene.alt} width="474" height="297" loading="lazy" />
+              <div aria-live="polite" aria-atomic="true">
+                <p>{scene.caption} <span data-context>{scene.detail}</span></p>
+                <strong data-reply>{scene.cue}</strong>
+              </div>
+            </div>
+          </div>
+        ))}
+        <p class="note">Untested concept · Illustrative messages · Nothing is sent</p>
+      </div>
+    </section>
+    <section class="wrap reflection" id="next">
+      <div class="label">07 / What I’d test next</div>
+      <h2>Could AI-generated sketches actually make everyday check-ins easier?</h2>
+      <p>I’d design a system that turns a brief description of an everyday activity into a sketch. Families could edit it, choose who sees it and decide whether to send it.</p>
+      <p>I’d compare sketches with short texts by timing each check-in, asking which felt easier and checking how well the recipient understood the message.</p>
+    </section>
+    <footer class="wrap"><a href="/portfolio/">← &nbsp; Portfolio</a><a href="#top">Back to top &nbsp; ↑</a></footer>
+  </main>
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>(".study .explorer");
+    if (!root) return;
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(".demo"));
+    const picks = root.querySelectorAll<HTMLButtonElement>(".picker button");
+    let active = 0;
+    function show(index: number) {
+      active = (index + panels.length) % panels.length;
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== active;
+        picks[i].setAttribute("aria-pressed", String(i === active));
+      });
+      root!.querySelector("[data-count]")!.textContent = `Example ${active + 1} of ${panels.length}`;
+      root!.querySelector("[data-title]")!.textContent = panels[active].dataset.name!;
+    }
+    root.querySelectorAll<HTMLButtonElement>("[data-step]").forEach(button => {
+      button.onclick = () => show(active + Number(button.dataset.step));
+    });
+    panels.forEach((panel, i) => {
+      picks[i].onclick = () => show(i);
+      const update = () => {
+        panel.querySelector<HTMLImageElement>(".preview-card img")!.hidden =
+          !panel.querySelector<HTMLInputElement>("[data-image]")!.checked;
+        panel.querySelector<HTMLElement>("[data-context]")!.hidden =
+          !panel.querySelector<HTMLInputElement>("[data-extra]")!.checked;
+        const choice = panel.querySelector<HTMLInputElement>("input[type=radio]:checked")!;
+        panel.querySelector("[data-reply]")!.textContent = choice.value === "No preference" ? "" : choice.value;
+      };
+      panel.onchange = update;
+      update();
+    });
+    show(0);
+  });
+</script>
+
+<style>
+  .study {
+    --ink: #202a39;
+    --copy: #414c5c;
+    --muted: #576578;
+    --sheet: #fffefa;
+    --wash: #f3f1eb;
+    --line: #d5d7d5;
+    --accent: #824052;
+    --gap: clamp(64px, 7vw, 104px);
+    background: var(--sheet);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  @media screen {
+    :global([data-mode="dark"]) .study {
+      --ink: #f6f4ef;
+      --copy: #d7dce3;
+      --muted: #b6c1cc;
+      --sheet: #1b222d;
+      --wash: #242e3b;
+      --line: #44505f;
+      --accent: #f2b8bc;
+    }
+  }
+  .wrap { width: min(88%, 1088px); margin-inline: auto; }
+  nav, footer { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
+  footer { border-top: 1px solid var(--line); padding-block: 32px; }
+  a { padding-block: 12px; font-size: 14px; font-weight: 600; }
+  a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  header, .reflection { text-align: center; }
+  header { padding-top: 40px; }
+  h1, h2, h3 { font-weight: 700; line-height: 1.14; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 4.7vw, 64px); max-width: 1060px; margin: auto; line-height: 1.06; letter-spacing: -.045em; }
+  header p { margin-top: 24px; }
+  h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.035em; }
+  h3 { font-size: 21px; letter-spacing: -.025em; }
+  p, strong, dd, label, legend { font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+  p { color: var(--copy); }
+  header p, .reflection p, .reflection small { max-width: 630px; margin-inline: auto; }
+  p + p, .reflection p, p + strong, h3 + p, small + p { margin-top: 16px; }
+  strong { display: block; color: var(--accent); line-height: 1.45; }
+  .label, dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .11em; color: var(--accent); }
+  .label { display: block; line-height: 1.4; padding: 0; margin-bottom: 16px; }
+  img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .gallery, .facts, .intro, .pair, .examples, .demo {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+  }
+  .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .examples { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 48px; }
+  .evidence { padding-bottom: 48px; }
+  .decisions { padding-top: 48px; border-top: 1px solid var(--line); }
+  .method .intro { padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  .pair { margin-top: 40px; }
+  .gallery { gap: 12px; margin-block: 48px 32px; }
+  .gallery img, article img { aspect-ratio: 5 / 3; object-fit: cover; }
+  .facts { grid-template-columns: repeat(4, 1fr); text-align: left; border-bottom: 1px solid var(--line); padding-bottom: 32px; gap: 16px; }
+  dd { margin-top: 8px; font-size: 15px; color: var(--copy); }
+  section { padding-block: var(--gap); }
+  .intro { grid-template-columns: 5fr 6fr; gap: 8%; margin-bottom: 48px; }
+  .pair { grid-template-columns: 1fr 1.22fr 1fr; align-items: center; }
+  small, figcaption, .note { display: block; font-size: 14px; color: var(--muted); line-height: 1.55; margin-top: 8px; }
+  figcaption { text-align: center; }
+
+  .band { background: var(--wash); }
+  .finding { max-width: 680px; margin-top: 16px; }
+  .voices > div { border-left: 2px solid var(--accent); padding-left: 24px; }
+  .voices h3 { color: var(--accent); }
+  .voices p { margin-top: 8px; }
+  .evidence .note { margin-top: 24px; }
+  article img { margin-bottom: 24px; }
+  .demo { grid-template-columns: 1fr 1.15fr; align-items: center; padding: 32px 8%; gap: 8%; }
+  .study [hidden] { display: none !important; }
+  .people, .voices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+  .voices { grid-template-columns: 1fr 1fr; }
+  .portrait { width: 128px; height: 128px; overflow: hidden; margin-bottom: 16px; mix-blend-mode: multiply; }
+  .portrait img { width: 200%; max-width: none; border-radius: 0; }
+  .people > div:nth-child(2) img { transform: translate(-50%,-50%); }
+  .people > div:nth-child(3) img { transform: translateX(-50%); }
+  .people > div:nth-child(4) img { transform: translateY(-50%); }
+  .people p { margin-top: 8px; font-size: 15px; }
+  @media screen {
+    :global([data-mode="dark"]) .portrait { filter: invert(1); mix-blend-mode: screen; }
+  }
+  .takeaway { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .takeaway b { color: var(--accent); }
+  .explorer { border: 1px solid var(--line); border-radius: 24px; padding-block: 32px 24px; }
+  .switcher, .picker { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .switcher div { width: 260px; text-align: center; }
+  .switcher .label { margin-bottom: 4px; }
+  .switcher button { width: 48px; height: 48px; border-radius: 50%; background: var(--wash); font-size: 24px; flex-shrink: 0; }
+  .switcher button:hover { background: var(--accent); color: var(--sheet); }
+  .picker { margin: 24px auto 0; }
+  .picker button { border-radius: 12px; padding: 3px; border: 2px solid transparent; }
+  .picker img { width: 88px; aspect-ratio: 1.6; object-fit: cover; border-radius: 7px; }
+  .picker button[aria-pressed=true], .picker button:hover { border-color: var(--accent); }
+  .explorer :is(button, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .explorer .note { margin: 0 16px; text-align: center; }
+  .demo h3 { margin-bottom: 12px; }
+  .demo .detail { font-size: 14px; margin: 0 0 16px 30px; color: var(--muted); }
+  fieldset { padding-top: 12px; border-top: 1px solid var(--line); min-width: 0; }
+  fieldset legend { float: left; width: 100%; }
+  fieldset label:first-of-type { clear: both; }
+  .preview-card img { aspect-ratio: 1.6; object-fit: cover; }
+  label { display: flex; gap: 12px; align-items: center; cursor: pointer; min-height: 44px; }
+  input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); }
+  legend { font-weight: 700; margin-bottom: 8px; }
+  .preview-card { padding: 24px; border-radius: 16px; background: var(--wash); }
+  .preview-card p { margin-block: 16px 4px; }
+
+  .reflection { padding-top: 0; }
+  .reflection h2 { margin-bottom: 24px; }
+  @media screen and (max-width: 920px) {
+    .people, .facts { grid-template-columns: 1fr 1fr; }
+    .demo { padding: 32px; gap: 24px; }
+    .pair { grid-template-columns: 1fr 1fr; }
+    .pair figure { grid-column: 1 / -1; grid-row: 1; width: min(100%, 420px); margin: auto; }
+    .examples { gap: 20px; }
+  }
+  @media screen and (max-width: 720px) {
+    .wrap { width: calc(100% - 40px); }
+    header { padding-top: 16px; }
+    h1 { font-size: clamp(30px,7.9vw,44px); line-height: 1.09; }
+    .gallery { margin-block: 32px; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gallery img { border-radius: 10px; }
+    .gallery img:nth-child(2) { grid-column: 1/-1; grid-row: 1; aspect-ratio: 2.25; object-position: 50% 45%; }
+    dd { font-size: 14px; }
+    .intro, .pair, .examples, .demo { grid-template-columns: 1fr; gap: 32px; }
+    .intro { gap: 16px; margin-bottom: 32px; }
+    .label, dt { font-size: 11px; }
+    .label { margin-bottom: 8px; }
+    .method .intro { padding-bottom: 24px; }
+    .demo, .preview-card { padding: 16px; }
+    article img { margin-bottom: 16px; }
+    .voices { grid-template-columns: 1fr; gap: 24px; }
+    .voices > div { padding-left: 16px; }
+    .people { gap: 24px 16px; margin-top: 24px; }
+    .people p { font-size: 14px; }
+    .portrait { width: 104px; height: 104px; }
+    .explorer { padding-block: 16px; }
+    .switcher, .picker { gap: 4px; padding-inline: 12px; }
+    .switcher h3 { font-size: 17px; }
+    .switcher button { width: 40px; height: 40px; }
+    .picker { margin-top: 16px; }
+    .picker button { padding: 2px; min-width: 0; }
+    .picker img { width: 100%; height: 44px; }
+    .demo { gap: 16px; }
+  }
+  @media print {
+    @page { size: A4 portrait; margin: 11mm; }
+    :global(html[data-theme]:has(.study)) { background: white; }
+    .study { --gap: 6mm; --sheet: white; print-color-adjust: exact; }
+    .wrap { width: 100%; }
+    nav, footer { display: none; }
+    header { padding-top: 0; }
+    h1 { font-size: 22pt; max-width: 100%; }
+    h2 { font-size: 18pt; }
+    h3 { font-size: 12pt; }
+    p, dd, strong, label, legend { font-size: 9.5pt; line-height: 1.38; }
+    small, figcaption, .note, .label, dt { font-size: 8pt; }
+    .band { background: white; }
+    .method, .decisions, .proposal { break-before: page; }
+    .facts { padding-block: 3mm; }
+    .intro, .examples, .pair, .demo { gap: 5mm; }
+    .intro, article img, .label { margin-bottom: 3mm; }
+
+    .gallery img { height: 40mm; }
+
+    article img { height: 43mm; object-position: top; }
+    .story, .decisions { padding-top: 2mm; }
+    .proposal, .story { padding-bottom: 2mm; }
+    .proposal { padding-top: 3mm; }
+
+    .pair { margin-top: 4mm; }
+    .decisions { border: none; }
+    .method .intro { padding-bottom: 4mm; margin-bottom: 5mm; }
+    .evidence { padding-block: 6mm 0; }
+    .finding, .evidence .note { margin-top: 2mm; }
+    .demo { padding: 5mm 6mm; align-items: start; }
+    .demo > div { align-self: start; }
+    .switcher { display: block; }
+    .switcher div { margin-inline: auto; }
+    .preview-card { padding: 3mm; }
+    .preview-card img { height: 45mm; object-fit: contain; }
+    label { min-height: 7mm; }
+    p + strong, h3 + p, small + p, .reflection p { margin-top: 2mm; }
+    .reflection h2 { margin-bottom: 2mm; }
+    .pair, article, .demo, .reflection { break-inside: avoid; }
+    .people { gap: 4mm; margin-top: 3mm; }
+    .demo .detail { font-size: 9pt; line-height: 1.28; }
+    .portrait { width: 30mm; height: 30mm; margin-bottom: 2mm; }
+    .people p { font-size: 10pt; }
+    .voices { gap: 5mm; margin-top: 4mm; }
+    .voices > div { padding-left: 3mm; }
+    .voices p { margin-top: 1mm; }
+    .takeaway { margin-block: 2mm; padding-top: 2mm; }
+    .switcher button, .picker { display: none; }
+    .explorer { padding-block: 2mm; margin-bottom: 3mm; }
+    .demo h3, .demo .detail { margin-bottom: 1mm; }
+    .method { padding-block: 0; }
+    .personas { padding-block: 9mm; }
+    .gallery { margin-block: 6mm; }
+    .facts { gap: 4mm; }
+    header p { margin-top: 5mm; }
+    .reflection { padding-top: 6mm; }
+    .reflection p { max-width: 142mm; }
+  }
+</style>

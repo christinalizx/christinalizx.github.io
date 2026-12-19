@@ -1,0 +1,240 @@
+<figure id="workflow" aria-labelledby="workflow-heading">
+  <div class="board">
+    <div class="lead">
+      <h3 id="workflow-heading">Behind <em>the check-in</em></h3>
+      <p>I connected Qualtrics to a web service so people could review a sketch while the moment was still fresh.</p>
+    </div>
+
+    <div class="flow-card setup">
+      <svg class="elbow" aria-hidden="true" viewBox="0 0 32 160" preserveAspectRatio="none">
+        <path fill="none" stroke="#9c7b6a" stroke-width="1.5" d="M0 160 H10 Q16 160 16 154 V6 Q16 0 22 0 H31 M25 -5 L31 0 25 5" />
+      </svg>
+      <h4><span>01</span> Personalise the sketches</h4>
+      <p>In the initial survey, people customised an avatar and described their routines. I used both to create a personal sketch library.</p>
+      <div class="screen profile">
+        <div class="bar">Qualtrics <span>Getting started</span></div>
+        <div class="identity">
+          <div class="portrait"><img src="/awareness/personas.webp" width="800" height="800" alt="" /></div>
+          <div><b>My avatar</b><small>Short hair · No glasses</small><small>No photo needed</small></div>
+        </div>
+        <div class="strip">
+          <img src="/awareness/community.webp" width="475" height="291" alt="Packing boxes at a community event" />
+          <img src="/awareness/television.webp" width="472" height="293" alt="An evening watching TV" />
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-card report">
+      <h4><span>02</span> Capture a moment</h4>
+      <p>A short mobile survey asked what was happening right then.</p>
+      <div class="screen">
+        <div class="bar">Qualtrics <span>Daily check-in</span></div>
+        <dl>
+          <div><dt>Activity</dt><dd>Watching TV</dd></div>
+          <div><dt>Feeling</dt><dd>Tired</dd></div>
+          <div><dt>Company</dt><dd>On my own</dd></div>
+          <div><dt>Free to talk?</dt><dd>Later</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="flow-card service">
+      <svg class="return" aria-hidden="true" viewBox="0 0 320 32" preserveAspectRatio="none">
+        <path fill="none" stroke="#9c7b6a" stroke-width="1.5" d="M320 0 V10 Q320 16 314 16 H6 Q0 16 0 22 V31 M-5 25 L0 31 5 25" />
+      </svg>
+      <h4><span>03</span> Find a sketch</h4>
+      <p>The web service looked for a match in that person’s library.</p>
+      <div class="screen console">
+        <div class="bar"><span class="lights" aria-hidden="true"></span> Web service</div>
+        <ol>
+          <li>Receive check-in</li>
+          <li>Search saved sketches</li>
+          <li>Return TV scene</li>
+        </ol>
+        <div class="fallback">No match? Skip the preview.</div>
+      </div>
+    </div>
+
+    <div class="flow-card preview">
+      <h4><span>04</span> Review in private</h4>
+      <p>Qualtrics showed the sketch to the sender. Nothing went to their family automatically.</p>
+      <div class="screen">
+        <img src="/awareness/television.webp" width="472" height="293" alt="The selected TV sketch shows a woman with a tense expression." />
+        <div class="scale">
+          <b>Would you share this sketch?</b>
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ends"><span>Not willing</span><span>Very willing</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-card compare">
+      <h4><span>05</span> Compare perspectives</h4>
+      <p>For sketches the sender was open to sharing, I interviewed each person separately.</p>
+      <div class="screen questions">
+        <div><b>For the sender</b>What did you want your family to know?</div>
+        <div><b>For the viewer</b>What would you do after seeing this?</div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Illustrative walkthrough with sample answers. These screens are recreations.</figcaption>
+</figure>
+
+<style>
+  figure { margin: 0; }
+  .board {
+    --gutter: 32px;
+    --paper: #fcfaf6;
+    --edge: #dcd7cf;
+    --ink: #202a39;
+    --copy: #414c5c;
+    --accent: #984433;
+    --link: #9c7b6a;
+    display: grid;
+    grid-template-columns: .97fr 1fr 1fr;
+    grid-template-areas: "lead report service" "setup preview compare";
+    gap: var(--gutter);
+    color: var(--ink);
+    align-items: stretch;
+  }
+  @media screen {
+    :global([data-mode="dark"]) .board {
+      --paper: #1b222d;
+      --edge: #49576a;
+      --ink: #f6f4ef;
+      --copy: #dae1e8;
+      --accent: #ffb79d;
+      --link: #e0b199;
+    }
+  }
+  .lead { grid-area: lead; align-self: center; padding-right: 12px; }
+  h3 { color: var(--ink); font: 500 clamp(40px, 4.2vw, 56px)/1.02 Georgia, serif; letter-spacing: -.045em; }
+  em { display: block; color: var(--accent); }
+  .board p { margin-top: 8px; color: var(--copy); font-size: 15px; line-height: 1.48; text-wrap: pretty; }
+  .lead p { margin-top: 20px; font-size: 16px; }
+  .flow-card {
+    position: relative;
+    padding: 20px;
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .flow-card p { margin-bottom: 16px; }
+  .setup { grid-area: setup; }
+  .report { grid-area: report; }
+  .service { grid-area: service; }
+  .preview { grid-area: preview; }
+  .compare { grid-area: compare; }
+  h4 { font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+  h4 span { color: var(--accent); margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .screen {
+    font-size: 14px;
+    line-height: 1.4;
+    background: white;
+    color: #202a39;
+    border: 1px solid #e1ded8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: auto;
+    box-shadow: 0 4px 12px rgba(35,29,23,.045);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid #e5e8ec; font-weight: 700; font-size: 13px; }
+  .bar span { color: #5c6572; font-size: 12px; font-weight: 400; }
+  .identity, .strip { display: flex; align-items: center; gap: 10px; padding: 12px; }
+  .portrait { width: 64px; height: 64px; overflow: hidden; flex: none; }
+  .portrait img { display: block; width: 200%; height: auto; max-width: none; }
+  small { display: block; color: #535d6c; font-size: 12px; }
+  .strip { padding-top: 0; gap: 6px; }
+  .strip img { width: calc(50% - 3px); height: auto; aspect-ratio: 1.5; object-fit: cover; border-radius: 6px; }
+  dl { padding: 4px 14px; }
+  dl div { display: flex; justify-content: space-between; padding: 9px 0; gap: 8px; }
+  dl div + div { border-top: 1px solid #eee; }
+  dt { color: #535d6c; }
+  dd { font-weight: 600; text-align: right; }
+  .console { background: #202a39; color: #f5f4f0; border-color: #202a39; }
+  .console .bar { background: #2e3949; border-color: #414c5c; justify-content: start; gap: 32px; }
+  .lights { width: 7px; height: 7px; border-radius: 50%; background: #f6ab95; box-shadow: 11px 0 #f7d88a, 22px 0 #b6d8c3; }
+  ol { list-style: none; padding: 12px 14px; }
+  li { display: flex; gap: 8px; align-items: center; padding: 5px 0; }
+  li::before { content: "✓"; color: #a2ddbd; font-weight: 700; }
+  .fallback { border-top: 1px solid #455268; color: #ffd2bb; font-size: 13px; padding: 10px 14px; }
+  .preview img { width: 100%; height: 112px; display: block; object-fit: cover; object-position: 50% 30%; }
+  .scale { padding: 10px 14px; text-align: center; font-size: 13px; }
+  .dots, .ends { display: flex; justify-content: space-between; font-size: 12px; color: #535d6c; }
+  .dots { margin: 8px 0 4px; padding-inline: 8px; }
+  i { width: 12px; height: 12px; border: 1.5px solid #7a8290; border-radius: 50%; }
+  .questions { padding: 12px; }
+  .questions div { background: #f6e9e4; border-radius: 10px 10px 10px 2px; padding: 10px 12px; margin-right: 16px; }
+  .questions div + div { margin: 10px 0 0 16px; background: #e5edf4; border-radius: 10px 10px 2px 10px; }
+  .questions b { display: block; font-size: 12px; margin-bottom: 4px; }
+  figcaption { text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 24px; }
+
+  .flow-card svg {
+    display: block; position: absolute; overflow: visible;
+    fill: none; stroke: var(--link); stroke-width: 1.5; pointer-events: none;
+  }
+  .flow-card path { stroke: var(--link); vector-effect: non-scaling-stroke; }
+  .elbow { left: calc(100% + 1px); top: calc(-1 * var(--gutter) - 64px); width: var(--gutter); height: calc(var(--gutter) + 128px); }
+  .return { top: calc(100% + 1px); right: 50%; width: calc(100% + var(--gutter) + 2px); height: var(--gutter); }
+  .report::after, .preview::after {
+    content: "→";
+    color: var(--link);
+    font-size: 24px;
+    position: absolute;
+    pointer-events: none;
+    top: calc(50% - 16px);
+    left: calc(100% + 1px);
+    line-height: 32px;
+    width: var(--gutter);
+    text-align: center;
+  }
+  @media screen and (max-width: 1050px) {
+    .flow-card { padding: 14px; }
+    .board { --gutter: 24px; }
+    .portrait { width: 48px; height: 48px; }
+    .screen { font-size: 13px; }
+    .identity { gap: 6px; padding-inline: 8px; }
+  }
+  @media screen and (max-width: 900px) {
+    .board { display: flex; flex-direction: column; max-width: 600px; margin-inline: auto; --gutter: 32px; }
+    .lead { align-self: start; }
+    em { display: inline; }
+    .flow-card svg { display: none; }
+    .flow-card:not(.compare)::after {
+      content: "↓"; position: absolute; top: calc(100% + 1px);
+      left: calc(50% - 16px); width: 32px; text-align: center;
+      font-size: 22px; line-height: 32px; color: var(--link);
+    }
+    .flow-card { padding: 20px; }
+    .screen { width: 100%; font-size: 14px; }
+    .portrait { width: 64px; height: 64px; }
+    .strip img { max-height: 112px; }
+    .preview img { height: auto; max-height: 200px; }
+  }
+  @media screen and (min-width: 560px) and (max-width: 900px) {
+    .flow-card { display: grid; grid-template-columns: 2fr 3fr; grid-template-rows: auto 1fr; column-gap: 16px; }
+    .screen { grid-column: 2; grid-row: 1 / -1; }
+  }
+  @media print {
+    .board { --gutter: 6mm; }
+    .flow-card { padding: 3mm; border-radius: 3mm; }
+    h3 { font-size: 23pt; }
+    h4 { font-size: 10pt; }
+    .board p, .lead p, .screen, figcaption { font-size: 8.5pt; line-height: 1.32; }
+    .screen { box-shadow: none; }
+    .board p, .lead p { margin-top: 2mm; }
+    .flow-card p { margin-bottom: 2mm; }
+    .bar, .bar span, .questions b, .scale, .fallback, .ends, small { font-size: 7.5pt; }
+    .identity, .strip, .bar, .scale, .questions, .questions div, .fallback, ol { padding: 1.6mm; }
+    .portrait { width: 11mm; height: 11mm; }
+    .strip { padding-top: 0; }
+    dl { padding: 1mm 2mm; }
+    dl div, li { padding: 1mm 0; }
+    .preview img { height: 20mm; }
+    .flow-card::after { font-size: 12pt; }
+    figcaption { margin-top: 3mm; }
+  }
+</style>
