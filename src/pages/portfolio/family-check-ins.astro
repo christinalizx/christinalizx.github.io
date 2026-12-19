@@ -327,7 +327,11 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
   .finding { max-width: 680px; margin-top: 16px; }
   .voices > div { border-left: 2px solid var(--accent); padding-left: 24px; }
   .voices h3 { color: var(--accent); }
-  .voices blockquote { margin-top: 12px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; }
+  .voices blockquote {
+    margin-top: 12px;
+    font: italic 400 clamp(19px, 1.65vw, 22px)/1.5 Georgia, serif;
+    color: var(--copy);
+  }
   article img { margin-bottom: 24px; }
   .demo { grid-template-columns: 1fr 1.15fr; align-items: center; padding: 32px 8%; gap: 8%; }
   .study [hidden] { display: none !important; }
