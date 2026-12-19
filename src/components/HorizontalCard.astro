@@ -22,6 +22,7 @@ const tag_url = url && url.split("/").slice(0, -1).join("/") + "/tag";
           />
         )
       }
+      <slot name="preview" />
       <div class="grow w-full">
         <h1 class="text-xl font-bold">
           {title}
