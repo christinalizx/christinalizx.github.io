@@ -7,8 +7,8 @@ import Windmill from "../../components/nomad/Windmill.astro";
 
 <BaseLayout
   standalone
-  title="Nomad Football for iPhone Duo | Zixi Li"
-  description="A matchday journal for football fans. Zixi Li’s UI component design for the folded and open screens of iPhone Duo."
+  title="Nomad Football · UI/UX Design | Zixi Li"
+  description="A UI/UX design case study by Zixi Li. How Nomad Football brings scores, match check-ins and a personal football passport together on iPhone Duo."
   image="/nomad/community.webp"
 >
   <main class="nomad" id="top">
@@ -19,19 +19,33 @@ import Windmill from "../../components/nomad/Windmill.astro";
       </nav>
 
       <header>
+        <div class="eyebrow">UI/UX Design · iPhone Duo</div>
         <h1>Nomad Football</h1>
+        <p class="lead">A matchday journal that starts with a score check.</p>
         <div class="artwork"><Cover /></div>
-        <h2>A matchday journal for iPhone Duo</h2>
-        <p>I designed the UI components for iPhone Duo in Figma. Our team carried over the user flows from the original iPhone app.</p>
+        <dl class="brief">
+          <div>
+            <dt>My role</dt>
+            <dd>I designed the UI components and layouts for the folded and open screens in Figma.</dd>
+          </div>
+          <div>
+            <dt>Team contribution</dt>
+            <dd>We designed the football passport, collectible stamps and a rotating community menu.</dd>
+          </div>
+          <div>
+            <dt>Design constraint</dt>
+            <dd>We kept the original iPhone app’s core flows. The layout had to work across both screens and orientations.</dd>
+          </div>
+        </dl>
       </header>
 
       <section class="origin">
         <img src="/nomad/canister.webp" alt="Nomad’s ticket tin decorated with miniature stadiums" width="327" height="310" />
         <div>
-          <div class="eyebrow">01 / The idea</div>
+          <div class="eyebrow">01 / The challenge</div>
           <h2>What do I want to remember after the final whistle?</h2>
-          <p>I keep a daily journal, and I’ve watched football in a lot of stadiums. When I write about a match, the score is the one detail I can always look up. I want to remember where I sat, who I went with and what the crowd sounded like.</p>
-          <p>That’s where the idea for Nomad Football came from. What if checking the score could also be the first line of a journal entry?</p>
+          <p>I’ve watched football in a lot of stadiums, and I write in my journal every day. I can always look up a score. What I want to keep is the view from my seat, who came with me and the sound of the crowd.</p>
+          <p>I wanted fans to be able to save a match right where they check the score. How could I make room for that without crowding the fixture list?</p>
         </div>
       </section>
     </div>
@@ -40,21 +54,40 @@ import Windmill from "../../components/nomad/Windmill.astro";
       <div class="wrap">
         <div class="split">
           <div>
-            <div class="eyebrow">02 / Matchday</div>
-            <h2>From a fixture to a check-in</h2>
+            <div class="eyebrow">02 / Match check-in</div>
+            <h2>Keep the fixture list in view</h2>
           </div>
-          <p>Fans can follow a club, check results and find the next kick-off. On the open screen, I put the match details beside the fixture list. The green button lets fans log a match whether they watched in the stands or on a live stream.</p>
+          <p>Fans can follow a club and scan results on the cover screen. For the open layout, I kept the schedule on the left and put match details on the right. Fans can check in from the stands or while watching a live stream.</p>
         </div>
         <div class="comparison">
           <figure>
             <Device screen="fixtures" shape="closed" alt="Club badges, recent scores and upcoming fixtures on the cover screen" />
-            <figcaption>Folded · Browse the fixture list</figcaption>
+            <figcaption>Folded · A quick look at the scores</figcaption>
           </figure>
           <figure>
-            <Device screen="match" shape="open" alt="The list stays on the left. Match details and a mint check-in button appear on the right." />
-            <figcaption>Open · Check in without losing your place</figcaption>
+            <div class="annotated">
+              <Device screen="match" shape="open" alt="The fixture list stays on the left. The teams and kick-off time sit above a mint check-in button on the right." />
+              <span class="pin" aria-hidden="true">1</span>
+              <span class="pin" aria-hidden="true">2</span>
+              <span class="pin" aria-hidden="true">3</span>
+            </div>
+            <figcaption>Open · The selected match beside the schedule</figcaption>
           </figure>
         </div>
+        <ol class="notes" aria-label="Check-in design decisions">
+          <li>
+            <h3>Find a fixture</h3>
+            <p>I kept club badges and scores in the same order so fans can pick up where they left off.</p>
+          </li>
+          <li>
+            <h3>Confirm the match</h3>
+            <p>I grouped both crests with the date and kick-off time to help fans tell similar fixtures apart.</p>
+          </li>
+          <li>
+            <h3>Check in</h3>
+            <p>I put one mint check-in button under the selected match to keep the fixture rows easy to scan.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -62,9 +95,9 @@ import Windmill from "../../components/nomad/Windmill.astro";
       <div class="row">
         <div>
           <div class="eyebrow">03 / The football passport</div>
-          <h2>A season in your own numbers</h2>
-          <p>A league table tracks a club’s season. Our passport tracks yours. Each check-in adds to a record of the matches you watched, the minutes you spent watching and the stadiums you visited.</p>
-          <p>I kept the totals together on the cover screen. In portrait, the open phone has room for a map and a longer, scrollable record. The navigation moves from the right edge to the bottom.</p>
+          <h2>Where has football taken you?</h2>
+          <p>Each check-in adds to a fan’s football passport. On the cover screen, I grouped the season totals for matches, minutes watched and stadiums visited.</p>
+          <p>Open the passport and those visits become a map. I moved the navigation to the bottom so the map could use the full width.</p>
         </div>
         <div class="passports">
           <Device screen="passport-outer" shape="closed" alt="Passport summary with match count, stadiums and minutes watched" />
@@ -75,37 +108,16 @@ import Windmill from "../../components/nomad/Windmill.astro";
         <div>
           <div class="eyebrow">04 / Stadium stamps</div>
           <h2>Which ground is next?</h2>
-          <p>We turned stadiums into collectible stamps. On the open screen, I arranged them ten to a row, with space for the ones still to collect. You can recognise a ground by its shape and spot the gaps in your collection at a glance.</p>
+          <p>We turned stadiums into collectible stamps. Fitting ten across the open screen left little room for detail, so each ground’s roofline helps fans recognise it. Empty slots show how many stamps are left to collect.</p>
         </div>
         <Device screen="album" shape="open" alt="The stamp album shows miniature stadiums and empty circular slots in a ten-column grid" />
       </div>
     </section>
 
-    <section class="community">
-      <div class="wrap">
-        <div class="split">
-          <div>
-            <div class="eyebrow">05 / Community</div>
-            <h2>The Windmill <span lang="zh-Hans">大风车</span></h2>
-          </div>
-          <p>Our team designed a rotating menu for the community. Each blade opens a channel, from football news to photography and documentaries. I kept the blades in proportion across screens, letting the edges extend beyond the landscape view so the labels stay large.</p>
-        </div>
-        <div class="demo">
-          <figure>
-            <Device screen="windmill-portrait" shape="portrait" alt="Green channel cards radiate from the centre of the portrait community screen" />
-          </figure>
-          <div class="interactive">
-            <Windmill />
-            <p>Tap the wheel or use the arrows to explore the channels.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="recap wrap">
-      <div class="eyebrow">06 / Matchday memories</div>
+      <div class="eyebrow">05 / Matchday memories</div>
       <h2>Back in the stands</h2>
-      <p>Opening an old journal at random can bring back a day you’d forgotten. We borrowed that idea for Nomad’s tin of memories. Draw a stamp and it takes you back to one match. Here, it’s a night at Workers’ Stadium in Beijing.</p>
+      <p>You don’t need to remember a date to revisit a match. Draw a stamp from Nomad’s memory tin and the stadium appears first. Open the recap to see the score and a reminder that you were there.</p>
       <div class="sequence">
         <figure>
           <Device screen="draw" shape="closed" alt="Tickets peek out of the Nomad memory tin" />
@@ -119,6 +131,59 @@ import Windmill from "../../components/nomad/Windmill.astro";
           <Device screen="recap" shape="closed" alt="The recap pairs the result with a reminder that you were in the stands" />
           <figcaption>Beijing Guoan 2–1 Shanghai Shenhua</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="community">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <div class="eyebrow">06 / Community interaction</div>
+            <h2>The Windmill <span lang="zh-Hans">大风车</span></h2>
+          </div>
+          <div>
+            <p>We designed a rotating menu for exploring fan photography, news and documentaries. Each blade leads to a channel.</p>
+            <p>To keep the labels readable, I let the blades extend past the screen edges. That leaves some channels out of view until fans turn the wheel.</p>
+          </div>
+        </div>
+        <div class="demo">
+          <fieldset class="orientation">
+            <legend class="sr-only">Community screen orientation</legend>
+            <input class="sr-only" type="radio" id="portrait" name="orientation" checked />
+            <input class="sr-only" type="radio" id="landscape" name="orientation" />
+            <div class="screens">
+              <div class="vertical">
+                <Device screen="windmill-portrait" shape="portrait" alt="In portrait the community wheel extends beyond the sides, with navigation at the bottom" />
+              </div>
+              <div class="horizontal">
+                <Device screen="community" shape="open" alt="In landscape the wheel extends above and below the screen, with navigation on the right" />
+              </div>
+            </div>
+            <div class="switch">
+              <label for="portrait">Portrait</label>
+              <label for="landscape">Landscape</label>
+            </div>
+          </fieldset>
+          <div class="interactive">
+            <Windmill />
+            <p>Tap the wheel or use the arrows to explore the channels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="next wrap">
+      <div class="eyebrow">07 / What I’d test next</div>
+      <h2>Can fans find their way without a walkthrough?</h2>
+      <div class="tasks">
+        <div>
+          <h3>From score to check-in</h3>
+          <p>I’d ask fans to find a result, unfold the phone and log that match. I’d track whether they save the right fixture and where they backtrack.</p>
+        </div>
+        <div>
+          <h3>Windmill or list?</h3>
+          <p>I’d compare the Windmill with a list. Can new users find the photo gallery as quickly? If they miss the rotation gesture, I’d try a small curved arrow as a cue.</p>
+        </div>
       </div>
     </section>
     <dialog aria-label="Screen preview">
@@ -199,7 +264,7 @@ import Windmill from "../../components/nomad/Windmill.astro";
   a span { font-size: 20px; }
   a:hover { text-decoration: underline; text-underline-offset: 5px; }
   header, .recap { text-align: center; }
-  header { padding: 32px 0 var(--space); }
+  header { padding: 32px 0 48px; }
   h1 {
     font-size: min(9vw, 108px);
     font-weight: 900;
@@ -208,7 +273,26 @@ import Windmill from "../../components/nomad/Windmill.astro";
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .artwork { width: min(86%, 688px); margin: 24px auto 40px; }
+  .lead {
+    margin: 16px auto 0;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .artwork { width: min(86%, 656px); margin: 24px auto 40px; }
+  .brief, .notes, .tasks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    text-align: left;
+  }
+  dd, .notes p, .tasks p {
+    color: var(--copy);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 8px;
+    text-wrap: pretty;
+  }
   h2 {
     font-weight: 700;
     font-size: clamp(28px, 3vw, 40px);
@@ -223,9 +307,10 @@ import Windmill from "../../components/nomad/Windmill.astro";
     text-wrap: pretty;
   }
   h2 + p, p + p { margin-top: 16px; }
-  header p, .recap p { max-width: 560px; margin-inline: auto; }
-  .eyebrow {
-    margin-bottom: 16px;
+  h3 { font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -.015em; }
+  .recap p { max-width: 608px; margin-inline: auto; }
+  .eyebrow { margin-bottom: 16px; }
+  .eyebrow, dt {
     color: var(--green);
     font-size: 12px;
     font-weight: 700;
@@ -254,6 +339,44 @@ import Windmill from "../../components/nomad/Windmill.astro";
     margin: 56px auto 0;
     max-width: 976px;
   }
+  .annotated { position: relative; }
+  .pin, .notes li::before {
+    display: block;
+    text-align: center;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--page);
+    background: var(--green);
+    position: absolute;
+  }
+  /* Place the markers in the gaps around the original controls. */
+  .pin {
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    color: #071b15;
+    background: #ecfff7;
+    box-shadow: 0 0 0 3px #5bd8ae70;
+  }
+  .pin:nth-of-type(1) { left: 45%; top: 63.5%; }
+  .pin:nth-of-type(2) { left: 57.5%; top: 18.5%; }
+  .pin:nth-of-type(3) { left: 69.8%; top: 63.5%; }
+  .annotated::after {
+    content: "";
+    position: absolute;
+    top: 55%;
+    left: 69.8%;
+    width: 1px;
+    height: 7%;
+    background: #ecfff7;
+    pointer-events: none;
+  }
+  .notes { margin-top: 40px; counter-reset: step; }
+  .notes li { counter-increment: step; position: relative; padding-left: 36px; }
+  .notes li::before { content: counter(step); top: 0; left: 0; }
   figcaption, .interactive p {
     color: var(--copy);
     font-size: 13px;
@@ -274,10 +397,40 @@ import Windmill from "../../components/nomad/Windmill.astro";
   .community h2 span { font-size: .7em; margin-left: 8px; letter-spacing: .02em; }
   .demo {
     margin: 56px auto 0;
-    max-width: 928px;
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: 1.1fr 1fr;
   }
-  .demo figure { width: 100%; max-width: 376px; justify-self: center; }
+  .screens { display: grid; place-items: center; }
+  .screens > div { grid-area: 1 / 1; width: 100%; }
+  .vertical { max-width: 360px; }
+  #portrait:checked ~ .screens .horizontal,
+  #landscape:checked ~ .screens .vertical { visibility: hidden; }
+  .switch {
+    width: fit-content;
+    display: flex;
+    padding: 4px;
+    border-radius: 32px;
+    margin: 16px auto 0;
+    background: #17362d;
+  }
+  .switch label {
+    cursor: pointer;
+    min-width: 104px;
+    padding: 12px 16px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+  }
+  #portrait:checked ~ .switch [for="portrait"],
+  #landscape:checked ~ .switch [for="landscape"] { background: #61d9ae; color: #071b15; }
+  #portrait:focus-visible ~ .switch [for="portrait"],
+  #landscape:focus-visible ~ .switch [for="landscape"] { outline: 2px solid white; outline-offset: 4px; }
+  .nomad a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .collection { padding-bottom: 0; }
+  .recap { margin-top: var(--space); border-top: 1px solid var(--rule); }
+  .tasks { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+  .tasks > div { border-top: 1px solid var(--rule); padding-top: 24px; }
   .sequence {
     margin: 56px auto 0;
     max-width: 976px;
@@ -312,18 +465,24 @@ import Windmill from "../../components/nomad/Windmill.astro";
   @media screen and (max-width: 760px) {
     .nomad { --space: 64px; }
     .wrap { width: calc(100% - 48px); }
-    header { padding-top: 24px; }
+    header { padding: 24px 0 40px; }
     h1 { font-size: 8.7vw; }
     .artwork { width: 100%; margin: 24px auto 32px; }
     h2 { font-size: 28px; }
-    .eyebrow { font-size: 11px; margin-bottom: 8px; }
+    .eyebrow, dt { font-size: 11px; }
+    .eyebrow { margin-bottom: 8px; }
+    .brief, .notes, .tasks { grid-template-columns: 1fr; gap: 24px; }
+    .notes { margin-top: 32px; }
+    .pin { width: 20px; height: 20px; font-size: 12px; line-height: 20px; }
     .origin, .split, .row, .demo { grid-template-columns: 1fr; gap: 32px; }
     .split { gap: 16px; }
     .origin { padding-inline: 0; }
     .origin img { width: 152px; }
     .album > div { order: 0; }
     .comparison, .sequence, .demo { margin-top: 32px; gap: 24px; }
-    .demo figure { width: min(75%, 304px); }
+    .screens .vertical { width: min(75%, 304px); }
+    .demo { gap: 48px; }
+    .interactive { max-width: 376px; margin-inline: auto; }
     .sequence { gap: 16px; }
     figcaption { font-size: 12px; margin-top: 8px; }
   }
@@ -346,22 +505,32 @@ import Windmill from "../../components/nomad/Windmill.astro";
     }
     :global(html[data-theme]:has(.nomad)) { background: #fff; }
     .wrap { width: 100%; }
-    nav, footer, dialog, .interactive p { display: none; }
+    nav, footer, dialog, .interactive p, .orientation input, .switch { display: none; }
     h1 { font-size: 50pt; }
     h2 { font-size: 17pt; }
+    h3 { font-size: 11pt; }
     p { font-size: 10pt; line-height: 1.5; }
-    .eyebrow, figcaption { font-size: 8pt; margin-block: 1mm 2mm; }
+    dd, .notes p, .tasks p { font-size: 9pt; line-height: 1.4; margin-top: 1mm; }
+    .brief, .notes, .tasks { gap: 5mm; }
+    .eyebrow, dt, figcaption { font-size: 8pt; margin-block: 1mm 2mm; }
     .artwork { width: 138mm; }
     .origin, .split, .comparison, .row, .demo, .sequence { gap: 7mm; }
-    .fixtures, .community { break-before: page; background: white; color: var(--ink); --green: #16654c; --copy: #394640; }
+    .fixtures, .album, .community { break-before: page; }
+    .fixtures, .community { background: white; color: var(--ink); --green: #16654c; --copy: #394640; }
     .comparison, .demo, .sequence { margin-top: 5mm; }
-    .comparison { width: 130mm; }
-    .collection { border-top: 1px solid var(--rule); }
-    .row, .album { grid-template-columns: 1fr 1fr; }
-    .demo { width: 132mm; }
-    .demo figure { width: 54mm; }
-    .interactive { width: 65mm; }
-    .sequence { width: 175mm; }
+    .comparison { width: 164mm; }
+    .pin, .notes li::before { width: 16px; height: 16px; font-size: 8pt; line-height: 16px; }
+    .notes li { padding-left: 6mm; }
+    .notes, .tasks { margin-top: 4mm; }
+    .collection, .next { border-top: 1px solid var(--rule); }
+    .row { grid-template-columns: 1fr 1fr; }
+    .album { grid-template-columns: 3fr 2fr; margin-top: 0; padding-block: 8mm; }
+    .demo { display: block; margin-block: 10mm; }
+    .screens { grid-template-columns: 1fr 1.92fr; align-items: center; gap: 7mm; }
+    .screens > div { grid-area: auto; visibility: visible !important; }
+    .interactive { display: none; }
+    .sequence { width: 175mm; margin-top: 10mm; }
+    .tasks > div { padding: 0; border: none; }
     figure, .row { break-inside: avoid; }
   }
 </style>
