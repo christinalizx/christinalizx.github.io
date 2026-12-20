@@ -1,15 +1,18 @@
 ---
-const channels = ["News", "Sponsor", "Gallery", "Documentaries", "Library", "Exclusive channel", "Widgets", "Sponsor"];
+import { nomadCopy, type Language } from "./copy";
+
+interface Props { lang: Language }
+const { channels, spin, prevChannel, nextChannel } = nomadCopy[Astro.props.lang];
 ---
 
 <nomad-wheel data-channels={JSON.stringify(channels)}>
-  <button class="spin" type="button" aria-label="Turn the Windmill to the next channel">
+  <button class="spin" type="button" aria-label={spin}>
     <img src="/nomad/windmill.webp" width="975" height="975" alt="" loading="lazy" draggable="false" />
   </button>
   <div class="controls">
-    <button type="button" data-step="-1" aria-label="Previous channel">←</button>
+    <button type="button" data-step="-1" aria-label={prevChannel}>←</button>
     <output aria-live="polite" aria-atomic="true">{channels[0]}</output>
-    <button type="button" data-step="1" aria-label="Next channel">→</button>
+    <button type="button" data-step="1" aria-label={nextChannel}>→</button>
   </div>
 </nomad-wheel>
 

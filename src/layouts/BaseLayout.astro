@@ -13,13 +13,14 @@ const {
   description = SITE_DESCRIPTION,
   includeSidebar = true,
   standalone = false,
+  lang = "en",
   sideBarActiveItemID,
   ogType,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="lofi">
+<html lang={lang} data-theme="lofi">
   <head>
     <script is:inline>
       (() => {
@@ -62,6 +63,7 @@ const {
       })();
     </script>
     <BaseHead title={title} description={description} image={image} , ogType={ogType} />
+    <slot name="head" />
     {TRANSITION_API && <ViewTransitions />}
   </head>
   <body>

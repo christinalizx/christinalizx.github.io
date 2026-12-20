@@ -5,9 +5,10 @@ interface Props {
   shape: Shape;
   alt: string;
   eager?: boolean;
+  enlarge?: string;
 }
 
-const { screen, shape, alt, eager = false } = Astro.props;
+const { screen, shape, alt, eager = false, enlarge = "Enlarge screen" } = Astro.props;
 const sizes = { closed: [525, 732], open: [1031, 749], portrait: [749, 1031] };
 const Frame = alt ? "a" : "span";
 const [width, height] = sizes[shape];
@@ -15,7 +16,7 @@ const [width, height] = sizes[shape];
 
 <Frame
   class="device"
-  {...(alt ? { href: `/nomad/${screen}.webp`, "aria-haspopup": "dialog", "aria-label": `Enlarge screen: ${alt}` } : {})}
+  {...(alt ? { href: `/nomad/${screen}.webp`, "aria-haspopup": "dialog", "aria-label": `${enlarge} · ${alt}` } : {})}
 >
   <img
     class={shape}
