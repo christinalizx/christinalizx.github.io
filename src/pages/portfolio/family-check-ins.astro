@@ -3,36 +3,36 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import CheckInFlow from "../../components/CheckInFlow.astro";
 
 const personas = [
-  { name: "Mother", need: "Wants to know when her daughter could use a hand with childcare." },
-  { name: "Daughter", need: "Juggles work and parenting. Wants Mum to understand a busy day without feeling obliged to help." },
-  { name: "Father", need: "Enjoys glimpses of his son’s life with the dog, even when there’s no news." },
-  { name: "Son", need: "Hopes sharing his workouts will encourage his parents to try a few exercises." }
+  { name: "Mother", need: "Wants to know when her daughter could use help with the kids." },
+  { name: "Daughter", need: "Wants her mum to understand a busy day without feeling she needs to help." },
+  { name: "Father", need: "Likes seeing his son out with the dog, even on days when there’s no news." },
+  { name: "Son", need: "Hopes that sharing his workouts will encourage his parents to try a few exercises." }
 ];
 
 const examples = [
   {
     file: "exercise", alt: "A man in running clothes jogging with a dog", width: 407, height: 253,
     title: "A more flattering outfit",
-    evidence: "A son preferred the workout clothes in his sketch to what he actually wore. He felt more comfortable sharing it.",
-    decision: "Let people choose how they appear."
+    evidence: "A son preferred the running clothes in his sketch to what he actually wore. They made him more comfortable sharing it.",
+    decision: "Let people keep a flattering change."
   },
   {
     file: "expression", alt: "A woman on a sofa holding a cushion", width: 471, height: 288,
     title: "Boredom looked like sadness",
-    evidence: "A daughter felt bored. Her sketch looked so sad that she worried her mother would think something was wrong.",
-    decision: "Let the sender change an expression that feels wrong."
+    evidence: "A daughter was bored. She worried that the sad face in her sketch would alarm her mother.",
+    decision: "Let people adjust the expression before sharing."
   },
   {
     file: "community", alt: "A woman packing a box with a teddy bear", width: 475, height: 291,
     title: "A toy changed the story",
-    evidence: "A daughter saw the teddy bear and thought of the grandchildren. Her mother was socialising at a community event.",
-    decision: "Make it easy to clarify who was there."
+    evidence: "A teddy bear made a daughter think of the grandchildren. Her mother was socialising at a community event.",
+    decision: "Offer a short caption to say who was there."
   },
   {
     file: "television", alt: "A woman watching TV with her hands near her face", width: 472, height: 293,
     title: "A family joke",
-    evidence: "A mother felt tired. Her daughter read the tense expression as a chance to joke about the TV show.",
-    decision: "Pair the image with the sender’s own words."
+    evidence: "A mother felt tired. Her daughter saw the tense expression as a chance to joke about the TV show.",
+    decision: "Let the sender describe how they feel in their own words."
   }
 ];
 
@@ -61,26 +61,42 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
         <a href="/">Zixi Li</a>
       </nav>
       <header>
-        <div class="label">Family Check-ins · UX case study</div>
+        <div class="label">Family Check-ins · UX Research · 2026</div>
         <h1>A lightweight family check-in without the pressure to reply</h1>
-        <p>A dog walk can feel too ordinary to text about. A difficult day might prompt an unwanted call. I explored how older parents and adult children living apart could use AI sketches to share either moment.</p>
+        <p>How do you tell your mum you’re juggling work and childcare without making her feel she needs to step in? I explored whether AI-generated sketches could help older parents and adult children share everyday moments while living apart.</p>
         <div class="gallery">
           <img src="/awareness/shopping.webp" width="553" height="282" alt="An illustrated grocery trip" />
           <img src="/awareness/walk.webp" width="552" height="309" alt="An older woman walking two dogs" />
           <img src="/awareness/home.webp" width="546" height="297" alt="A woman wiping a table beside a cat" />
         </div>
         <dl class="facts">
-          <div><dt>My role</dt><dd>I designed the surveys and sketches, interviewed families and built the interactive concept below.</dd></div>
-          <div><dt>Team</dt><dd>I led the project independently. My supervisors took part in the pilot and offered feedback.</dd></div>
-          <div><dt>Platform</dt><dd>Mobile surveys in Qualtrics, connected to a web service for sketch selection.</dd></div>
-          <div><dt>Constraint</dt><dd>Without live generation, I could only show a sketch when a participant’s choices matched one I’d prepared in advance.</dd></div>
+          <div><dt>My role</dt><dd>I designed the study, created the sketches, interviewed families and built the interactive example.</dd></div>
+          <div><dt>Team</dt><dd>I led the project. My supervisors took part in the pilot and offered feedback.</dd></div>
+          <div><dt>Platform</dt><dd>Mobile surveys in Qualtrics. A web service looked for a sketch that matched each check-in.</dd></div>
+          <div><dt>Constraint</dt><dd>Without live generation, I could only show a sketch when someone’s answers matched one I’d prepared.</dd></div>
         </dl>
+        <div class="outcome">
+          <h2>Design impact</h2>
+          <p>One mother wanted to help. Her daughter just wanted to explain why she was busy. I designed a prototype that lets people share a moment and say whether they’d like a reply.</p>
+        </div>
+        <nav class="chapter-nav" aria-label="Table of contents">
+          <span class="label">Contents</span>
+          <ol>
+            <li><a href="#personas">01 Families</a></li>
+            <li><a href="#methods">02 Study</a></li>
+            <li><a href="#insights">03 Findings</a></li>
+            <li><a href="#trade-offs">04 Trade-offs</a></li>
+            <li><a href="#iteration">05 Iteration</a></li>
+            <li><a href="#interaction">06 Try it</a></li>
+            <li><a href="#next">07 Next steps</a></li>
+          </ol>
+        </nav>
       </header>
     </div>
-    <section class="personas wrap">
+    <section class="personas wrap" id="personas">
       <div class="label">01 / Personas</div>
       <h2>What does each person want from a check-in?</h2>
-      <p class="note">Two illustrative family pairs based on what I heard in interviews.</p>
+      <p class="note">I used interviews to create two pairs of personas and compare what each person hoped to share or learn.</p>
       <div class="people">
         {personas.map(person => (
           <div>
@@ -90,6 +106,11 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
           </div>
         ))}
       </div>
+      <dl class="study-notes" aria-label="Methods, skills and tools">
+        <div><dt>Methods</dt><dd>Interview synthesis</dd></div>
+        <div><dt>Skills</dt><dd>Persona development</dd></div>
+        <div><dt>Tools</dt><dd>Interview notes</dd></div>
+      </dl>
     </section>
     <section class="method band" id="methods">
       <div class="wrap">
@@ -98,53 +119,63 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
             <div class="label">02 / Research approach</div>
             <h2>Using AI-generated sketches as research probes</h2>
           </div>
-          <p>Would you show this to someone in your family? Asking about a specific moment gave people something concrete to react to, from the expression on a face to a missing detail.</p>
+          <p>Would you send this sketch to your family? I used experience sampling (ESM) to ask that question while the moment was fresh. Each person reviewed their sketch privately.</p>
         </div>
         <ol class="process" aria-label="Research methods">
           <li>
             <h3>Initial survey</h3>
-            <p>Each person described their daily routines and customised an avatar without uploading a photo.</p>
+            <p>Each person described their routines and chose how their avatar looked. No photo was needed.</p>
           </li>
           <li>
             <h3>Sketch library</h3>
-            <p>I used each avatar to illustrate familiar moments, from walking the dog to watching TV.</p>
+            <p>I generated sketches of each avatar doing familiar things, like walking the dog or watching TV.</p>
           </li>
           <li>
             <h3>10-day ESM</h3>
-            <p>I used experience sampling to ask what people were doing and whether they’d share the sketch.</p>
+            <p>People reported what they were doing, how they felt, who was there and whether they could talk.</p>
           </li>
           <li>
             <h3>Final interviews</h3>
-            <p>I interviewed family members separately to compare what one person meant with what the other understood.</p>
+            <p>I spoke to each person separately. What did the sender mean? What did their relative see?</p>
           </li>
         </ol>
         <CheckInFlow />
+        <dl class="study-notes" aria-label="Methods, skills and tools">
+          <div><dt>Methods</dt><dd>Surveys and interviews</dd></div>
+          <div><dt>Skills</dt><dd>Survey design</dd></div>
+          <div><dt>Tools</dt><dd>Qualtrics, web service</dd></div>
+        </dl>
       </div>
     </section>
     <section class="evidence wrap" id="insights">
       <div class="label">03 / What I learned</div>
       <h2>Ordinary moments became worth sharing</h2>
-      <p class="finding">Some families shared sketches on their own. Familiar routines gave them a reason to reach out, even on days when they had little news.</p>
+      <p class="finding">Some families shared sketches outside the survey. Two stories about dog walks showed me how much relatives could learn from a familiar routine.</p>
       <div class="voices">
         <div>
-          <h3>Recognition</h3>
+          <h3>Seeing a familiar routine</h3>
           <blockquote>“You know it anyway, but now you visualize it and see it.”</blockquote>
           <small>Father, seeing his son with the dog</small>
         </div>
         <div>
-          <h3>Reassurance</h3>
+          <h3>Knowing the dog was feeling better</h3>
           <blockquote>“If he’s out for a walk, he’s doing okay.”</blockquote>
           <small>Daughter, recognising her mother’s dog after he’d been ill</small>
         </div>
       </div>
+      <dl class="study-notes" aria-label="Methods, skills and tools">
+        <div><dt>Methods</dt><dd>Thematic analysis</dd></div>
+        <div><dt>Skills</dt><dd>Finding patterns in interviews</dd></div>
+        <div><dt>Tools</dt><dd>Transcripts, sketches</dd></div>
+      </dl>
     </section>
-    <section class="decisions wrap">
+    <section class="decisions wrap" id="trade-offs">
       <div class="intro">
         <div>
           <div class="label">04 / Design trade-offs</div>
-          <h2>Which details mattered?</h2>
+          <h2>When did a small change matter?</h2>
         </div>
-        <p>People sometimes welcomed a flattering change. They hesitated when a detail might make someone worry. I used that distinction to decide what senders should be able to edit.</p>
+        <p>A different outfit made one person more willing to share. A different expression made another worry. I used those reactions to decide which details people should be able to edit.</p>
       </div>
       <div class="examples">
         {examples.map(item => (
@@ -156,35 +187,45 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
           </article>
         ))}
       </div>
+      <dl class="study-notes" aria-label="Methods, skills and tools">
+        <div><dt>Methods</dt><dd>Comparing sketch reactions</dd></div>
+        <div><dt>Skills</dt><dd>Setting design priorities</dd></div>
+        <div><dt>Tools</dt><dd>Sketches, survey feedback</dd></div>
+      </dl>
     </section>
-    <section class="story band">
+    <section class="story band" id="iteration">
       <div class="wrap">
         <div class="label">05 / Design iteration</div>
         <h2>When a busy day sounds like a request for help</h2>
         <div class="pair">
           <div>
             <h3>What I missed</h3>
-            <p>The pilot drew my attention to working parents. This sketch captured the work but missed the childcare that made this day so busy.</p>
+            <p>My supervisors helped me spot a gap during the pilot. Some adult children were raising kids of their own. This sketch showed the work but missed the childcare.</p>
           </div>
           <figure>
             <img src="/awareness/work.webp" width="474" height="297" alt="A woman working at a computer with no child in view" />
             <figcaption>Early sketch · Working from home</figcaption>
           </figure>
           <div>
-            <h3>What context couldn’t fix</h3>
-            <p>Once I explained the childcare situation, the mother wanted to offer help. Her daughter just wanted her to understand why the day was busy.</p>
+            <h3>Did she want help?</h3>
+            <p>When I explained that the daughter was looking after a child while working, her mother wanted to help. The daughter just wanted her mum to know why she was busy.</p>
           </div>
         </div>
-        <p class="takeaway"><b>My design decision</b> &nbsp; I separated two choices. What should my family know? What kind of reply would I welcome?</p>
+        <p class="takeaway"><b>What I changed</b> &nbsp; Adding the missing detail still left the mother guessing. I gave the sender two choices in the prototype. What should my family know? What kind of reply would I like?</p>
+        <dl class="study-notes" aria-label="Methods, skills and tools">
+          <div><dt>Methods</dt><dd>Pilot study</dd></div>
+          <div><dt>Skills</dt><dd>Revising the sharing flow</dd></div>
+          <div><dt>Tools</dt><dd>Pilot feedback, sketches</dd></div>
+        </dl>
       </div>
     </section>
     <section class="proposal wrap" id="interaction">
       <div class="intro">
         <div>
           <div class="label">06 / Interaction concept</div>
-          <h2>What response would you welcome?</h2>
+          <h2>Same sketch, different replies</h2>
         </div>
-        <p>People were often happy to share a moment even when they couldn’t talk. Try changing what a relative sees and whether a reply is welcome.</p>
+        <p>Imagine you’re the mother. Switch from “No reply needed” to “Help welcome” below. How would that change your response? Try the other four examples to see what each family member would receive.</p>
       </div>
       <div class="explorer" role="region" aria-label="Family update examples">
         <div class="switcher">
@@ -226,14 +267,25 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
             </div>
           </div>
         ))}
-        <p class="note">Untested concept · Illustrative messages · Nothing is sent</p>
+        <p class="note">Untested concept · Sample messages · Nothing is sent</p>
       </div>
+      <dl class="study-notes" aria-label="Methods, skills and tools">
+        <div><dt>Methods</dt><dd>Interactive prototyping</dd></div>
+        <div><dt>Skills</dt><dd>Interaction design</dd></div>
+        <div><dt>Tools</dt><dd>Codex, HTML, CSS, JavaScript</dd></div>
+      </dl>
     </section>
     <section class="wrap reflection" id="next">
       <div class="label">07 / What I’d test next</div>
       <h2>Could AI-generated sketches actually make everyday check-ins easier?</h2>
-      <p>I’d design a system that generates a new sketch in real time from each participant’s choices about what they’re doing, how they feel and who’s with them. They could edit the sketch, choose who sees it and decide whether to send it.</p>
-      <p>I’d compare sketches with short texts by timing each check-in, asking which felt easier and checking how well the recipient understood the message.</p>
+      <p>Families told me which sketches they’d share. I still need to find out how much work it takes to send one on a busy day.</p>
+      <p>I’d design a system that generates a sketch in real time from the sender’s choices about what they’re doing, how they feel and who’s with them. They could edit it, choose who sees it or keep it private.</p>
+      <p>I’d time a sketch check-in and a short text, ask which felt easier and check whether the recipient understood what kind of reply the sender wanted.</p>
+      <dl class="study-notes" aria-label="Proposed methods and tools">
+        <div><dt>Methods</dt><dd>Proposed usability study</dd></div>
+        <div><dt>Skills</dt><dd>Planning a comparison</dd></div>
+        <div><dt>Tools</dt><dd>Proposed prototype, text messages</dd></div>
+      </dl>
     </section>
     <footer class="wrap"><a href="/portfolio/">← &nbsp; Portfolio</a><a href="#top">Back to top &nbsp; ↑</a></footer>
   </main>
@@ -301,7 +353,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     }
   }
   .wrap { width: min(88%, 1088px); margin-inline: auto; }
-  nav, footer { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
+  nav[aria-label="Project navigation"], footer { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
   footer { border-top: 1px solid var(--line); padding-block: 32px; }
   a { padding-block: 12px; font-size: 14px; font-weight: 600; }
   a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -367,6 +419,42 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
   }
   article img { margin-bottom: 24px; }
   .demo { grid-template-columns: 1fr 1.15fr; align-items: center; padding: 32px 8%; gap: 8%; }
+  .outcome {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 16px;
+    text-align: left;
+    align-items: baseline;
+    margin: 24px 0;
+  }
+  .outcome h2 { font-size: 20px; letter-spacing: -.02em; }
+  .outcome p { max-width: none; margin: 0; }
+  .chapter-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-block: 1px solid var(--line);
+    text-align: left;
+    padding-block: 4px;
+  }
+  .chapter-nav .label { margin-bottom: 0; }
+  .chapter-nav ol { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 16px; flex: 1; }
+  .chapter-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .study a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .study-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  .study-notes > div { display: flex; gap: 10px; align-items: baseline; }
+  .study-notes dt { font-size: 11px; letter-spacing: .08em; }
+  .study-notes dd { font-size: 14px; margin: 0; color: var(--muted); }
+  .reflection .study-notes { justify-content: center; }
   .study [hidden] { display: none !important; }
   .people, .voices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
   .voices { grid-template-columns: 1fr 1fr; }
@@ -383,12 +471,12 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
   .takeaway b { color: var(--accent); }
   .explorer { border: 1px solid var(--line); border-radius: 24px; padding-block: 32px 24px; }
   .switcher, .picker { display: flex; align-items: center; justify-content: center; gap: 12px; }
-  .switcher div { width: 260px; text-align: center; }
+  .switcher > div { width: 260px; min-width: 0; text-align: center; }
   .switcher .label { margin-bottom: 4px; }
   .switcher button { width: 48px; height: 48px; border-radius: 50%; background: var(--wash); font-size: 24px; flex-shrink: 0; }
   .switcher button:hover { background: var(--accent); color: var(--sheet); }
   .picker { margin: 24px auto 0; }
-  .picker button { border-radius: 12px; padding: 3px; border: 2px solid transparent; }
+  .picker button { display: block; white-space: normal; border-radius: 12px; padding: 3px; border: 2px solid transparent; }
   .picker img { width: 88px; aspect-ratio: 1.6; object-fit: cover; border-radius: 7px; }
   .picker button[aria-pressed=true], .picker button:hover { border-color: var(--accent); }
   .explorer :is(button, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -408,6 +496,10 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
   .reflection { padding-top: 0; }
   .reflection h2 { margin-bottom: 24px; }
   @media screen and (max-width: 920px) {
+    .chapter-nav { display: block; padding: 16px 0 8px; }
+    .chapter-nav ol { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .study-notes, .reflection .study-notes { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .study-notes > div { display: grid; grid-template-columns: 76px 1fr; }
     .people, .process, .facts { grid-template-columns: 1fr 1fr; }
     .demo { padding: 32px; gap: 24px; }
     .pair { grid-template-columns: 1fr 1fr; }
@@ -417,6 +509,10 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
   @media screen and (max-width: 720px) {
     .wrap { width: calc(100% - 40px); }
     header { padding-top: 16px; }
+    .outcome { grid-template-columns: 1fr; gap: 8px; }
+    .chapter-nav ol { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .study-notes { margin-top: 24px; }
+    .study-notes dd { font-size: 13px; }
     h1 { font-size: clamp(30px,7.9vw,44px); line-height: 1.09; }
     .gallery { margin-block: 32px; grid-template-columns: 1fr 1fr; gap: 8px; }
     .gallery img { border-radius: 10px; }
@@ -424,6 +520,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     dd { font-size: 14px; }
     .intro, .pair, .examples, .demo { grid-template-columns: 1fr; gap: 32px; }
     .intro { gap: 16px; margin-bottom: 32px; }
+    .pair figure { grid-column: 1; grid-row: auto; }
     .label, dt { font-size: 11px; }
     .label { margin-bottom: 8px; }
     .process { margin-bottom: 32px; padding-bottom: 32px; }
@@ -438,10 +535,12 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     .portrait { width: 104px; height: 104px; }
     .explorer { padding-block: 16px; }
     .switcher, .picker { gap: 4px; padding-inline: 12px; }
+    .switcher { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; max-width: 392px; margin-inline: auto; }
+    .switcher > div { width: 100%; }
     .switcher h3 { font-size: 17px; }
     .switcher button { width: 40px; height: 40px; }
-    .picker { margin-top: 16px; }
-    .picker button { padding: 2px; min-width: 0; }
+    .picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 16px; max-width: 536px; }
+    .picker button { width: 100%; min-width: 0; height: 52px; padding: 2px; }
     .picker img { width: 100%; height: 44px; }
     .demo { gap: 16px; }
   }
@@ -454,7 +553,13 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     :global(html[data-theme]:has(.study)) { background: white; }
     .study { --gap: 6mm; --sheet: white; print-color-adjust: exact; }
     .wrap { width: 100%; }
-    nav, footer { display: none; }
+    nav[aria-label="Project navigation"], .chapter-nav, footer { display: none; }
+    .outcome { margin: 3mm 0 0; gap: 3mm; }
+    .outcome h2 { font-size: 11pt; }
+    .study-notes { display: grid; grid-template-columns: 1fr 1.1fr 1.1fr; break-inside: avoid; padding-top: 1mm; margin-top: 2mm; gap: 1mm 4mm; }
+    .study-notes > div { gap: 1mm; }
+    .study-notes dt, .study-notes dd { font-size: 7.5pt; }
+    .study-notes dt { letter-spacing: .02em; }
     header { padding-top: 0; }
     h1 { font-size: 22pt; max-width: 120mm; }
     h2 { font-size: 18pt; }
@@ -464,29 +569,36 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     .band { background: white; }
     .method, .decisions, .proposal { break-before: page; }
     .facts { padding-block: 3mm; }
-    .intro, .examples, .pair, .demo { gap: 5mm; }
-    .intro, article img, .label { margin-bottom: 3mm; }
+    .intro, .examples, .pair, .demo { gap: 4mm; }
+    .intro, article img, .label { margin-bottom: 2mm; }
 
     .gallery img { height: 40mm; }
 
-    article img { height: 43mm; object-position: top; }
+    article img { height: 39mm; object-position: top; }
     .story, .decisions { padding-top: 2mm; }
     .proposal, .story { padding-bottom: 2mm; }
     .proposal { padding-top: 3mm; }
 
     .pair { margin-top: 4mm; }
     .decisions { border: none; }
-    .process { gap: 2mm; padding-bottom: 3mm; margin-bottom: 4mm; break-inside: avoid; }
+    .process { gap: 2mm; padding-bottom: 2mm; margin-bottom: 2mm; break-inside: avoid; }
     .process li { padding: 2.5mm; border-radius: 3mm; }
     .process h3 { font-size: 10pt; }
     .process li::before { float: left; font-size: 9pt; line-height: 1.2; margin: 0 1mm 0 0; }
     .process p { margin-top: 1.5mm; font-size: 8.5pt; line-height: 1.28; }
-    .evidence { padding-block: 6mm 0; }
+    .evidence { padding-block: 3mm 0; }
+    .evidence .label, .story .label { margin-bottom: 1mm; }
+    .method :global(#workflow .board) { --gutter: 4mm; }
+    .method :global(#workflow .flow-card) { padding: 2mm; }
+    .method :global(#workflow .strip img) { max-height: 14mm; }
+    .method :global(#workflow .preview img) { height: 16mm; }
+    .voices h3 { font-size: 10pt; }
+    .voices small { margin-top: 1mm; }
     .finding { margin-top: 2mm; }
     .demo { padding: 5mm 6mm; align-items: start; }
     .demo > div { align-self: start; }
     .switcher { display: block; }
-    .switcher div { margin-inline: auto; }
+    .switcher > div { margin-inline: auto; }
     .preview-card { padding: 3mm; }
     .preview-card img { height: 45mm; object-fit: contain; }
     label { min-height: 7mm; }
@@ -497,7 +609,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     .demo .detail { font-size: 9pt; line-height: 1.28; }
     .portrait { width: 30mm; height: 30mm; margin-bottom: 2mm; }
     .people p { font-size: 10pt; }
-    .voices { gap: 5mm; margin-top: 4mm; }
+    .voices { gap: 5mm; margin-top: 2mm; break-inside: avoid; }
     .voices > div { padding-left: 3mm; }
     .voices blockquote { margin-top: 1mm; font-size: 11pt; }
     .takeaway { margin-block: 2mm; padding-top: 2mm; }
@@ -505,7 +617,7 @@ const cues = ["No preference", "No reply needed", "Message me later", "Help welc
     .explorer { padding-block: 2mm; margin-bottom: 3mm; }
     .demo h3, .demo .detail { margin-bottom: 1mm; }
     .method { padding-block: 0; }
-    .personas { padding-block: 9mm; }
+    .personas { padding-block: 4mm; }
     .gallery { margin-block: 6mm; }
     .facts { gap: 4mm; }
     header p { margin-top: 5mm; }
