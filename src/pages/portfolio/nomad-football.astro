@@ -43,7 +43,11 @@ const chapters = [
           </div>
           <div>
             <dt>My responsibilities</dt>
-            <dd>I designed the interface components and layouts for the iPhone Duo’s outer and inner screens in Figma.</dd>
+            <dd>I designed the interface components and layouts for the iPhone Duo’s outer and inner screens.</dd>
+          </div>
+          <div>
+            <dt>Design tools</dt>
+            <dd>Figma, ChatGPT, Codex</dd>
           </div>
           <div>
             <dt>Year</dt>
@@ -172,7 +176,7 @@ const chapters = [
       <dl class="process" aria-label="Design process">
         <div><dt>Methods</dt><dd>Layout iteration, grid design</dd></div>
         <div><dt>Skills</dt><dd>Grouping and presenting match statistics</dd></div>
-        <div><dt>Tools</dt><dd>Figma</dd></div>
+        <div><dt>Tools</dt><dd>Figma for layouts, ChatGPT for design feedback</dd></div>
       </dl>
     </section>
 
@@ -240,7 +244,7 @@ const chapters = [
         <dl class="process" aria-label="Design process">
           <div><dt>Methods</dt><dd>Comparing portrait and landscape layouts</dd></div>
           <div><dt>Skills</dt><dd>Interaction design, menu layout</dd></div>
-          <div><dt>Tools</dt><dd>Figma</dd></div>
+          <div><dt>Tools</dt><dd>Figma for the screens, Codex for the interactive demo on this page</dd></div>
         </dl>
       </div>
     </section>
@@ -375,8 +379,8 @@ const chapters = [
     padding-block: 24px;
     border-block: 1px solid var(--rule);
     display: grid;
-    grid-template-columns: 3fr 5fr 1fr;
-    gap: 48px;
+    grid-template-columns: 2fr 3.5fr 2fr minmax(56px, .6fr);
+    gap: clamp(20px, 3vw, 40px);
   }
   .overview {
     display: grid;
