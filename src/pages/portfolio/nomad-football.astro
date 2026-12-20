@@ -58,7 +58,7 @@ const chapters = [
             <h2>Impact</h2>
             <p>Nomad is in public beta on iPhone. Fans can log a match from the stands or at home and see their stadium visits on a map. In my Duo design, fans can also save a match without leaving the match list.</p>
           </div>
-          <nav class="contents" id="contents" aria-labelledby="contents-title">
+          <nav class="chapter-nav" id="contents" aria-labelledby="contents-title">
             <h2 id="contents-title">Table of contents</h2>
             <ol>
               {chapters.map(({ id, title }, index) => (
@@ -386,10 +386,10 @@ const chapters = [
   .overview h2 { font-size: 22px; letter-spacing: -.02em; }
   .overview p { margin-top: 10px; }
   .overview p + h2 { margin-top: 24px; }
-  .contents { scroll-margin-top: 24px; }
-  .contents ol { margin-top: 12px; }
-  .contents li { border-bottom: 1px solid var(--rule); }
-  .contents a {
+  .chapter-nav { display: block; scroll-margin-top: 24px; }
+  .chapter-nav ol { margin-top: 12px; }
+  .chapter-nav li { border-bottom: 1px solid var(--rule); }
+  .chapter-nav a {
     display: grid;
     grid-template-columns: 24px 1fr auto;
     gap: 12px;
@@ -398,9 +398,9 @@ const chapters = [
     font-size: 15px;
     line-height: 1.4;
   }
-  .contents a span { font-size: 13px; color: var(--green); font-variant-numeric: tabular-nums; }
-  .contents a span:last-child { font-size: 18px; line-height: 1; }
-  .contents a:hover { color: var(--green); }
+  .chapter-nav a span { font-size: 13px; color: var(--green); font-variant-numeric: tabular-nums; }
+  .chapter-nav a span:last-child { font-size: 18px; line-height: 1; }
+  .chapter-nav a:hover { color: var(--green); }
   .process {
     margin-top: 40px;
     padding-top: 20px;
@@ -669,9 +669,9 @@ const chapters = [
     .overview h2, .album h3 { font-size: 12pt; }
     .overview p + h2 { margin-top: 4mm; }
     .overview p { margin-top: 2mm; }
-    .contents a { min-height: 0; padding-block: 2mm; font-size: 9pt; gap: 1mm; }
-    .contents a span { font-size: 8pt; }
-    .contents a span:last-child { display: none; }
+    .chapter-nav a { min-height: 0; padding-block: 2mm; font-size: 9pt; gap: 1mm; }
+    .chapter-nav a span { font-size: 8pt; }
+    .chapter-nav a span:last-child { display: none; }
     .process { margin-top: 4mm; padding-top: 3mm; gap: 5mm; break-inside: avoid; }
     .process dt, .process dd { font-size: 8pt; margin: 0; }
     .origin img { max-width: 42mm; }
