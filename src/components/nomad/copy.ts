@@ -24,7 +24,7 @@ const en = {
   contents: "Table of contents",
   ideaLabel: "01 / The starting point",
   ideaHeading: "What do I remember after the final whistle?",
-  ideaStory: "I write in my journal every day. After a trip to a stadium, I write about who came with me, what I could see from my seat and how the crowd sounded. I can always look up the score later.",
+  ideaStory: "I journal every day. After a trip to a stadium, I write about who came with me, what I could see from my seat and how the crowd sounded. I can always look up the score later.",
   ideaNeed: "Over the years, those matches ended up scattered across my journals. I wanted to find them all in one place. A sports app already knows the teams, date and score. Why type them all out again?",
   methods: "Methods",
   ideaMethods: "Personal reflection, review of the original app",
