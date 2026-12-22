@@ -13,8 +13,8 @@ const { lang } = Astro.props;
 const copy = nomadCopy[lang];
 const beta = { users: 398, checkIns: 956 };
 const references = [
-  { src: "/nomad/duo-reference-portrait.webp", width: 1280, height: 1899, alt: copy.portraitAlt },
-  { src: "/nomad/duo-reference-landscape.webp", width: 1820, height: 1280, alt: copy.landscapeAlt },
+  { src: "/nomad/duo-reference-portrait.webp", width: 1280, height: 1899, alt: copy.schedulePortraitAlt },
+  { src: "/nomad/duo-reference-landscape.webp", width: 1820, height: 1280, alt: copy.scheduleLandscapeAlt },
 ];
 const isChinese = lang === "zh-Hans";
 const paths = {
