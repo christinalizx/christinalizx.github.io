@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Cover from "./Cover.astro";
 import Device from "./Device.astro";
+import SeasonReview from "./SeasonReview.astro";
 import Windmill from "./Windmill.astro";
 import { nomadCopy, type Language } from "./copy";
 
@@ -241,6 +242,7 @@ const chapters = [
           </figure>
         </div>
       </div>
+      <SeasonReview {lang} />
       <div class="row album">
         <div>
           <h3>{copy.stampsHeading}</h3>

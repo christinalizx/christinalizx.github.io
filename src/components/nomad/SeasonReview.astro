@@ -1,0 +1,201 @@
+---
+import { nomadCopy, type Language } from "./copy";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const copy = nomadCopy[lang].season;
+
+// Sample values from the Duo passport design, independent of public beta totals.
+const minutes = 10500;
+const places = [
+  { label: copy.stadiums, count: 26 },
+  { label: copy.cities, count: 15 },
+  { label: copy.countries, count: 8 },
+];
+const counts = [21, 73, 17, 12, 9, 12, 6];
+const peak = Math.max(...counts);
+---
+
+<div class="season" id="season-review">
+  <div class="intro">
+    <h3>{copy.heading}</h3>
+    <p>{copy.story}</p>
+    <p>{copy.decision}</p>
+  </div>
+  <figure aria-labelledby="season-caption">
+    <div class="panels">
+      <div class="time panel">
+        <h4>{copy.time}</h4>
+        <div class="duration">
+          <span class="minutes">{minutes.toLocaleString(lang)} {copy.minutes}</span>
+          <span class="hours"><strong>{minutes / 60}</strong> {copy.hours}</span>
+        </div>
+      </div>
+      <div class="travel panel">
+        <h4>{copy.travel}</h4>
+        <dl>
+          {places.map(({ label, count }) => (
+            <div><dt>{label}</dt><dd>{count}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div class="feelings panel">
+        <h4>{copy.feelings}</h4>
+        <dl>
+          {counts.map((value, index) => (
+            <div>
+              <dt>{copy.moods[index]}</dt>
+              <dd>
+                <span aria-hidden="true"><i style={{ width: `${value / peak * 100}%` }}></i></span>
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+    <figcaption id="season-caption">{copy.caption}</figcaption>
+  </figure>
+</div>
+
+<style>
+  .season {
+    margin-top: 56px;
+    padding-block: 40px;
+    border-block: 1px solid var(--rule);
+    scroll-margin-top: 72px;
+  }
+  .intro { max-width: 740px; }
+  h3 { font-size: 24px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  p { margin-top: 12px; color: var(--copy); line-height: 1.65; text-wrap: pretty; }
+  p:lang(zh) { line-height: 1.8; }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .panel {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: #111816;
+    border-radius: 16px;
+    overflow: hidden;
+    color: #f5f8f6;
+    font-variant-numeric: tabular-nums;
+  }
+  h4 {
+    padding: 20px;
+    min-height: 5.1em;
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .duration {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    min-height: 176px;
+    padding: 20px;
+    background: radial-gradient(circle, #294439 1px, transparent 1.5px) center / 16px 16px;
+  }
+  .minutes {
+    padding: 6px 24px;
+    border-radius: 32px;
+    color: #07100d;
+    background: #5cb793;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .hours { color: #64d9b3; font-weight: 600; }
+  .hours strong { font-size: clamp(52px, 5vw, 72px); line-height: 1; letter-spacing: -.04em; }
+  .travel { background: #17201d url("./season/places-panel.svg") center / 100% 100% no-repeat; }
+  .travel::before, .feelings::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 95cqw;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background: url("./season/divider.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .travel, .feelings { container-type: inline-size; }
+  .travel::before { top: 1px; }
+  .feelings::after { top: calc(100% - 1px); }
+  .travel dl { display: grid; grid-template-rows: repeat(3, 1fr); }
+  .travel dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: var(--strip) top center / 100% 100% no-repeat;
+    font-weight: 700;
+    color: #07100d;
+  }
+  .travel dl div:nth-child(1) { --strip: url("./season/stadiums.svg"); color: #f5f8f6; }
+  .travel dl div:nth-child(2) { --strip: url("./season/cities.svg"); }
+  .travel dl div:nth-child(3) { --strip: url("./season/countries.svg"); }
+  .travel dt { font-size: 14px; }
+  .travel dd { font-size: 32px; letter-spacing: -.04em; line-height: 1; }
+  .feelings { background: #111816 url("./season/feelings-panel.svg") center / 100% 100% no-repeat; }
+  .feelings dl {
+    display: grid;
+    gap: 4px 12px;
+    grid-template-columns: auto 1fr;
+    padding: 0 20px 20px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .feelings dl div { display: contents; }
+  .feelings dt { color: #cfddd7; }
+  .feelings dd { display: grid; grid-template-columns: 1fr 2ch; align-items: center; gap: 8px; }
+  .feelings i {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--bar) center / 100% 100% no-repeat;
+    filter: brightness(1.55);
+  }
+  .feelings dl div:nth-child(1) { --bar: url("./season/thrill.svg"); }
+  .feelings dl div:nth-child(2) { --bar: url("./season/excitement.svg"); }
+  .feelings dl div:nth-child(3) { --bar: url("./season/hope.svg"); }
+  .feelings dl div:nth-child(4), .feelings dl div:nth-child(6) { --bar: url("./season/calm.svg"); }
+  .feelings dl div:nth-child(5) { --bar: url("./season/disappointment.svg"); }
+  .feelings dl div:nth-child(7) { --bar: url("./season/anger.svg"); }
+  figcaption { text-align: center; margin-top: 16px; font-size: 13px; color: var(--copy); }
+  @media screen and (max-width: 960px) {
+    .panels { gap: 12px; }
+    h4, .travel dl div { padding-inline: 14px; }
+    .feelings dl { padding-inline: 14px; column-gap: 6px; font-size: 12px; }
+  }
+  @media screen and (max-width: 760px) {
+    .season { margin-top: 40px; padding-block: 32px; }
+    h3 { font-size: 22px; }
+    .panels { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+    h4 { padding: 16px 20px; min-height: 0; }
+    .duration { min-height: 0; padding: 8px 20px 20px; gap: 12px; }
+    .travel dl div { padding: 8px 20px; }
+    .feelings dl { font-size: 14px; padding-inline: 20px; column-gap: 12px; }
+    figcaption { margin-top: 12px; font-size: 12px; }
+  }
+  @media print {
+    .season { break-inside: avoid; padding-block: 4mm; margin-top: 5mm; }
+    h3 { font-size: 12pt; }
+    p { font-size: 10pt; margin-top: 2mm; }
+    .panels { margin-top: 3mm; gap: 2mm; }
+    h4 { padding: 2mm; font-size: 9pt; min-height: 12mm; }
+    .travel dl div, .duration { padding: 2mm; min-height: 0; }
+    .minutes, .travel dt { font-size: 8pt; }
+    .hours strong, .travel dd { font-size: 18pt; }
+    .feelings dl { font-size: 7pt; gap: 1mm; padding: 2mm; }
+    figcaption { font-size: 8pt; margin-top: 2mm; }
+  }
+</style>
