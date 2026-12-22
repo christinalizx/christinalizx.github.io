@@ -11,6 +11,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = nomadCopy[lang];
+const beta = { users: 398, checkIns: 956 };
+const references = [
+  { src: "/nomad/duo-reference-portrait.webp", width: 1280, height: 1899, alt: copy.portraitAlt },
+  { src: "/nomad/duo-reference-landscape.webp", width: 1820, height: 1280, alt: copy.landscapeAlt },
+];
 const isChinese = lang === "zh-Hans";
 const paths = {
   en: "/portfolio/nomad-football/",
@@ -118,6 +123,17 @@ const chapters = [
             </ol>
           </nav>
         </div>
+        <div class="beta-results">
+          <div>
+            <h2 id="beta-results-title">{copy.betaResults}</h2>
+            <p>{copy.betaDates}</p>
+          </div>
+          <dl aria-labelledby="beta-results-title">
+            <div><dt>{copy.users}</dt><dd>{beta.users}</dd></div>
+            <div><dt>{copy.checkIns}</dt><dd>{beta.checkIns}</dd></div>
+            <div><dt>{copy.perUser}</dt><dd>{(beta.checkIns / beta.users).toFixed(1)}</dd></div>
+          </dl>
+        </div>
       </header>
 
       <section id="idea" class="origin" aria-labelledby="idea-title">
@@ -129,6 +145,24 @@ const chapters = [
             <p>{copy.ideaStory}</p>
             <p>{copy.ideaNeed}</p>
           </div>
+        </div>
+        <div class="research">
+          <div>
+            <h3>{copy.researchHeading}</h3>
+            <p>{copy.researchMethod}</p>
+            <p>{copy.researchObservation}</p>
+            <p>{copy.researchDecision}</p>
+          </div>
+          <figure>
+            <div class="references">
+              {references.map(({ src, width, height, alt }) => (
+                <a class="device" href={src} aria-haspopup="dialog" aria-label={`${copy.enlarge} · ${alt}`}>
+                  <img {src} {width} {height} {alt} loading="lazy" decoding="async" />
+                </a>
+              ))}
+            </div>
+            <figcaption>{copy.researchCaption}</figcaption>
+          </figure>
         </div>
         <dl class="process" aria-label={copy.process}>
           <div><dt>{copy.methods}</dt><dd>{copy.ideaMethods}</dd></div>
@@ -511,9 +545,46 @@ const chapters = [
     grid-template-columns: 3fr 2fr;
     gap: 8%;
   }
-  .overview h2 { font-size: 22px; letter-spacing: -.02em; }
+  .overview h2, .beta-results h2 { font-size: 22px; letter-spacing: -.02em; }
   .overview p { margin-top: 10px; }
   .overview p + h2 { margin-top: 24px; }
+  .beta-results {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    gap: 24px;
+    margin-top: 40px;
+    padding: 24px;
+    background: var(--wash);
+    border-radius: 16px;
+  }
+  .beta-results p { margin-top: 6px; font-size: 14px; }
+  .beta-results dl { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .beta-results dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-inline: 8px;
+    text-align: center;
+    border-left: 1px solid var(--rule);
+  }
+  .beta-results dt {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--copy);
+    text-wrap: balance;
+  }
+  .beta-results dd {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: 1.1;
+    color: var(--green);
+  }
   .chapter-nav { display: block; scroll-margin-top: 24px; }
   .chapter-nav ol { margin-top: 12px; }
   .chapter-nav li { border-bottom: 1px solid var(--rule); }
@@ -593,7 +664,28 @@ const chapters = [
     grid-template-columns: 2fr 3fr;
     padding-inline: 5%;
   }
-  .origin img { width: min(92%, 264px); justify-self: center; }
+  .origin-row img { width: min(92%, 264px); justify-self: center; }
+  .research {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: 48px;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    break-inside: avoid;
+  }
+  .research h3 { font-size: 24px; }
+  .research p { margin-top: 12px; }
+  .references {
+    display: grid;
+    grid-template-columns: minmax(0, .674fr) minmax(0, 1.422fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .references a { cursor: zoom-in; }
+  .references a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .references img { display: block; width: 100%; height: auto; border-radius: 8px; }
   .fixtures { background: var(--wash); }
   .split { grid-template-columns: 5fr 6fr; align-items: start; }
   .comparison {
@@ -752,7 +844,13 @@ const chapters = [
     .origin-row, .split, .row, .demo { grid-template-columns: 1fr; gap: 32px; }
     .split { gap: 16px; }
     .origin-row { padding-inline: 0; }
-    .origin img { width: 144px; order: 1; }
+    .origin-row img { width: 144px; order: 1; }
+    .beta-results { grid-template-columns: 1fr; gap: 16px; padding: 20px 8px; text-align: center; }
+    .beta-results dl div { padding-inline: 4px; }
+    .beta-results dl div:first-child { border-left: 0; }
+    .beta-results dt { font-size: 12px; }
+    .research { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; padding-top: 32px; }
+    .references { gap: 8px; }
     .album > div { order: 0; }
     .comparison, .sequence, .demo { margin-top: 32px; gap: 24px; }
     .screens .vertical { width: min(75%, 304px); }
@@ -802,7 +900,13 @@ const chapters = [
     .chapter-nav a span:last-child { display: none; }
     .process { margin-top: 4mm; padding-top: 3mm; gap: 5mm; break-inside: avoid; }
     .process dt, .process dd { font-size: 8pt; margin: 0; }
-    .origin img { max-width: 42mm; }
+    .origin-row img { max-width: 42mm; }
+    .beta-results { padding: 3mm; margin-top: 5mm; break-inside: avoid; }
+    .beta-results h2, .research h3 { font-size: 12pt; }
+    .beta-results dt, .beta-results p { font-size: 8pt; }
+    .beta-results dd { font-size: 18pt; }
+    .research { gap: 6mm; margin-top: 5mm; padding-top: 5mm; }
+    .research p { margin-top: 2mm; }
     .origin-row { padding: 0; grid-template-columns: 1fr 3fr; }
     .next .planned { font-size: 9pt; margin-top: 4mm; }
     .origin-row, .split, .comparison, .row, .demo, .sequence { gap: 7mm; }
